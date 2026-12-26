@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, MapPin, Phone, Train, Hotel, Calendar } from 'lucide-react';
+import { translations } from '../i18n/translations.js';
 import { SafeImage } from '../components/SafeImage.jsx';
 import { LeafletMap } from '../components/LeafletMap.jsx';
 import { DistrictQuest } from '../components/DistrictQuest.jsx';
@@ -18,8 +19,10 @@ export const DistrictDetailPage = ({ districtId, lang, user, onUpdateTask, onCom
             }
         })
             .catch(() => {
-            if (active)
+            if (active) {
+                setData(null);
                 setLoading(false);
+            }
         });
         return () => {
             active = false;
@@ -39,7 +42,13 @@ export const DistrictDetailPage = ({ districtId, lang, user, onUpdateTask, onCom
         </button>
       </div>);
     }
-    const isVisited = user?.visitedDistrictIds.includes(data.id) || false;
+    return <DistrictDetailContent data={data} lang={lang} user={user} onUpdateTask={onUpdateTask} onCompleteQuest={onCompleteQuest} onNavigate={onNavigate}/>;
+};
+
+// Separate the loaded view from fetching so its actual JSX can be tested with data.
+export const DistrictDetailContent = ({ data, lang, user, onUpdateTask, onCompleteQuest, onNavigate }) => {
+    const t = translations[lang] || translations.en;
+    const isVisited = user?.visitedDistrictIds?.includes(data.id) || false;
     const questEarned = Boolean(user?.districtQuestProgress?.[data.id]?.completedAt);
     return (<div className="page-shell py-8 pb-24 space-y-10">
       <a href={`/public/photo-credits.html#${data.id}`} target="_blank" rel="noreferrer" className="text-xs text-slate-500 underline hover:text-[#006A4E]">
@@ -130,7 +139,7 @@ export const DistrictDetailPage = ({ districtId, lang, user, onUpdateTask, onCom
                         {lang === 'bn' ? food.nameBn : food.name}
                       </div>
                       <div className="text-xs text-slate-500 line-clamp-1">{food.description}</div>
-                      {food.imageUrl.includes('photoContext=') && <p className="text-[10px] text-slate-500">{food.imageUrl.includes('photoContext=related') ? 'Related image' : 'Representative image'}</p>}
+                      {food.imageUrl?.includes('photoContext=') && <p className="text-[10px] text-slate-500">{food.imageUrl.includes('photoContext=related') ? 'Related image' : 'Representative image'}</p>}
                     </div>
                   </div>))}
               </div>
