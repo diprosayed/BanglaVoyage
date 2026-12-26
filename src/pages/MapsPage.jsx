@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Download, Check } from 'lucide-react';
 import { LeafletMap } from '../components/LeafletMap.jsx';
 import { calculateTravelStats } from '../utils/tripOptimizer.js';
-export const MapsPage = ({ lang, divisions, districts, destinations, user, onToggleVisitedDistrict, onNavigate, }) => {
+export const MapsPage = ({ lang, divisions, districts, destinations, user, onNavigate, }) => {
     const [tab, setTab] = useState('explore_map');
     const [selectedDiv, setSelectedDiv] = useState('all');
     const [selectedCat, setSelectedCat] = useState('All');
@@ -124,15 +124,16 @@ export const MapsPage = ({ lang, divisions, districts, destinations, user, onTog
                 lat: d.lat,
                 lng: d.lng,
                 title: d.name,
-                subtitle: visitedDistrictIds.includes(d.id) ? 'Visited' : 'Not visited yet',
+                subtitle: visitedDistrictIds.includes(d.id) ? 'Visited · District quest' : 'Open district quest',
                 visited: visitedDistrictIds.includes(d.id),
-                onClick: () => onToggleVisitedDistrict(d.id),
+                onClick: () => onNavigate('district', d.id),
             }))}/>
 
+          <p className="text-xs text-slate-500">Select a district to open its travel quest.</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
             {districts.map((d) => {
                 const visited = visitedDistrictIds.includes(d.id);
-                return (<button key={d.id} type="button" onClick={() => onToggleVisitedDistrict(d.id)} className={`px-3 py-2 rounded-xl text-xs font-medium border text-left flex items-center justify-between cursor-pointer ${visited
+                return (<button key={d.id} type="button" onClick={() => onNavigate('district', d.id)} className={`px-3 py-2 rounded-xl text-xs font-medium border text-left flex items-center justify-between cursor-pointer ${visited
                         ? 'bg-[#006A4E] text-white border-[#006A4E]'
                         : 'bg-white text-slate-700 border-slate-200 hover:border-[#006A4E]'}`}>
                   <span className="truncate">{d.name}</span>

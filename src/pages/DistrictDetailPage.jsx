@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, MapPin, Phone, Train, Hotel, Calendar } from 'lucide-react';
-import { translations } from '../i18n/translations.js';
 import { SafeImage } from '../components/SafeImage.jsx';
 import { LeafletMap } from '../components/LeafletMap.jsx';
-export const DistrictDetailPage = ({ districtId, lang, user, onToggleVisited, onNavigate, }) => {
-    const t = translations[lang];
+import { DistrictQuest } from '../components/DistrictQuest.jsx';
+export const DistrictDetailPage = ({ districtId, lang, user, onUpdateTask, onCompleteQuest, onNavigate, }) => {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     useEffect(() => {
@@ -41,6 +40,7 @@ export const DistrictDetailPage = ({ districtId, lang, user, onToggleVisited, on
       </div>);
     }
     const isVisited = user?.visitedDistrictIds.includes(data.id) || false;
+    const questEarned = Boolean(user?.districtQuestProgress?.[data.id]?.completedAt);
     return (<div className="page-shell py-8 pb-24 space-y-10">
       <a href={`/public/photo-credits.html#${data.id}`} target="_blank" rel="noreferrer" className="text-xs text-slate-500 underline hover:text-[#006A4E]">
         {lang === 'bn' ? 'জেলার ছবির উৎস' : 'District photo source and credit'}
@@ -63,14 +63,16 @@ export const DistrictDetailPage = ({ districtId, lang, user, onToggleVisited, on
             </p>
           </div>
 
-          <button type="button" onClick={() => onToggleVisited(data.id)} className={`px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors self-start sm:self-auto cursor-pointer ${isVisited
+          <button type="button" onClick={() => document.getElementById('district-quest')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className={`px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors self-start sm:self-auto cursor-pointer ${isVisited
             ? 'bg-[#006A4E] text-white'
             : 'bg-white text-slate-900 hover:bg-emerald-50'}`}>
             <CheckCircle2 className="w-4 h-4"/>
-            <span>{isVisited ? t.visited : t.markVisited}</span>
+            <span>{questEarned ? (lang === 'bn' ? 'স্টিকার সংগৃহীত' : 'Sticker collected') : isVisited ? (lang === 'bn' ? 'চ্যালেঞ্জ সম্পন্ন করুন' : 'Finish district quest') : (lang === 'bn' ? 'জেলা চ্যালেঞ্জ' : 'Start district quest')}</span>
           </button>
         </div>
       </div>
+
+      <DistrictQuest key={data.id + ':' + (user?.id || 'guest')} district={data} lang={lang} user={user} onUpdateTask={onUpdateTask} onComplete={onCompleteQuest} onNavigate={onNavigate}/>
 
       {/* About & Practical Info */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

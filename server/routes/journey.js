@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { db, saveDb } from '../db.js';
 import { planTrip } from '../tripPlanner.js';
+import { completeDistrictQuest, districtJourney, updateDistrictTask } from '../districtQuests.js';
 
 export function registerJourneyRoutes(app, { requireAuth, writeHandler }) {
     // --- USER JOURNEY (SAVED, VISITED, TRIPS, PASSPORT) ---
@@ -34,33 +35,21 @@ export function registerJourneyRoutes(app, { requireAuth, writeHandler }) {
         await saveDb('users');
         res.json({ savedFoodIds: req.user.savedFoodIds });
     }));
-    app.post('/api/user/visited-districts/:id', requireAuth, writeHandler(async (req, res) => {
-        const id = req.params.id;
-        const district = db.districts.find(d => d.id === id);
-        if (!district) {
-            res.status(404).json({ error: 'District not found' });
-            return;
-        }
-        const idx = req.user.visitedDistrictIds.indexOf(id);
-        if (idx >= 0) {
-            req.user.visitedDistrictIds.splice(idx, 1);
-        }
-        else {
-            req.user.visitedDistrictIds.push(id);
-            const dist = db.districts.find((d) => d.id === id);
-            if (dist && !req.user.passportStamps.some((s) => s.district === dist.name)) {
-                req.user.passportStamps.push({
-                    stampName: dist.name,
-                    district: dist.name,
-                    stampedAt: new Date().toISOString().slice(0, 10),
-                });
-            }
-        }
+    app.patch('/api/user/district-quests/:id', requireAuth, writeHandler(async (req, res) => {
+        const district = db.districts.find(d => d.id === req.params.id);
+        if (!district) return res.status(404).json({ error: 'District not found' });
+        const result = updateDistrictTask(req.user, district.id, req.body?.taskId, req.body?.checked);
+        if (result.error) return res.status(result.status).json({ error: result.error });
         await saveDb('users');
-        res.json({
-            visitedDistrictIds: req.user.visitedDistrictIds,
-            passportStamps: req.user.passportStamps,
-        });
+        res.json(districtJourney(req.user));
+    }));
+    app.post('/api/user/visited-districts/:id', requireAuth, writeHandler(async (req, res) => {
+        const district = db.districts.find(d => d.id === req.params.id);
+        if (!district) return res.status(404).json({ error: 'District not found' });
+        const result = completeDistrictQuest(req.user, district);
+        if (result.error) return res.status(result.status).json({ error: result.error });
+        await saveDb('users');
+        res.json({ ...districtJourney(req.user), newlyEarned: result.newlyEarned });
     }));
     // Public read-only preview. The same model is used again when saving.
     app.post('/api/trips/estimate', writeHandler(async (req, res) => {

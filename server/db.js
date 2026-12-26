@@ -30,6 +30,8 @@ async function reload() {
     for (const table of tables) {
         const records = await delegate(prisma, table).findMany({ orderBy: { sortOrder: 'asc' } });
         db[table] = records.map(stripOrder);
+        // Nullable JSON allows SQLite to upgrade existing user rows safely.
+        if (table === 'users') for (const user of db.users) user.districtQuestProgress ??= {};
     }
     persisted = structuredClone(db);
 }

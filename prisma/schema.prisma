@@ -154,6 +154,7 @@ model User {
   visitedDistrictIds Json
   visitedCountryCodes Json
   passportStamps Json
+  districtQuestProgress Json?
   sortOrder Int @default(0)
   trips Trip[]
 }

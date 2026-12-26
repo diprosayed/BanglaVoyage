@@ -29,6 +29,7 @@ export function registerAuthRoutes(app, { JWT_SECRET, requireAuth, writeHandler 
             visitedDistrictIds: [],
             visitedCountryCodes: [], // Legacy database field retained for compatibility.
             passportStamps: [],
+            districtQuestProgress: {},
         };
         db.users.push(newUser);
         await saveDb('users');

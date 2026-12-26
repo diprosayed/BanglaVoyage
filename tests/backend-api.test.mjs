@@ -109,6 +109,39 @@ test('backend modules, authorization, validation, rate limiting and restart pers
         const bookmark = await request('/api/user/saved-destinations/' + destinations[0].id, 'POST', {}, token);
         assert.ok(bookmark.data.savedDestinationIds.includes(destinations[0].id));
         assert.equal((await request('/api/user/saved-foods/' + foods[0].id, 'POST', {}, token)).response.status, 200);
+        // District quests, not destination quests: state is account-scoped,
+        // known tasks only and no check-in before all tasks are persisted.
+        const quest = (await request('/api/districts/dist-dhaka')).data.quest;
+        assert.equal(quest.tasks.length, 3);
+        assert.equal((await request('/api/districts?id=dist-dhaka')).data.quest.stickerUrl, quest.stickerUrl);
+        assert.equal((await fetch(base + quest.stickerUrl)).status, 200);
+        const patchPath = '/api/user/district-quests/dist-dhaka';
+        const visitPath = '/api/user/visited-districts/dist-dhaka';
+        assert.equal((await request(patchPath,'PATCH',{taskId:quest.tasks[0].id,checked:true})).response.status,401);
+        assert.equal((await request(visitPath,'POST',{},token)).response.status,409);
+        assert.equal((await request(patchPath,'PATCH',{taskId:'invented',checked:true},token)).response.status,400);
+        assert.equal((await request(patchPath,'PATCH',{taskId:quest.tasks[0].id,checked:'true'},token)).response.status,400);
+        for (const task of quest.tasks.slice(0,2))
+            assert.equal((await request(patchPath,'PATCH',{taskId:task.id,checked:true},token)).response.status,200);
+        assert.equal((await request(visitPath,'POST',{},token)).response.status,409);
+        await request(patchPath,'PATCH',{taskId:quest.tasks[0].id,checked:false},token);
+        const partial = (await request('/api/auth/me','GET',undefined,token)).data.user.districtQuestProgress['dist-dhaka'];
+        assert.deepEqual(partial.completedTaskIds,[quest.tasks[1].id]);
+        await request(patchPath,'PATCH',{taskId:quest.tasks[0].id,checked:true},token);
+        await request(patchPath,'PATCH',{taskId:quest.tasks[2].id,checked:true},token);
+        const awarded = await request(visitPath,'POST',{},token);
+        assert.equal(awarded.response.status,200);
+        assert.equal(awarded.data.newlyEarned,true);
+        assert.deepEqual(awarded.data.visitedDistrictIds,['dist-dhaka']);
+        const earnedAt = awarded.data.districtQuestProgress['dist-dhaka'].completedAt;
+        assert.ok(earnedAt);
+        const retry = await request(visitPath,'POST',{},token);
+        assert.equal(retry.data.newlyEarned,false);
+        assert.equal(retry.data.passportStamps.length,1);
+        assert.equal(retry.data.districtQuestProgress['dist-dhaka'].completedAt,earnedAt);
+        assert.equal((await request(patchPath,'PATCH',{taskId:quest.tasks[0].id,checked:false},token)).response.status,409);
+        const sylhet = (await request('/api/districts/dist-sylhet')).data.quest;
+        await request('/api/user/district-quests/dist-sylhet','PATCH',{taskId:sylhet.tasks[0].id,checked:true},token);
         const trip = { title: 'Weekend', startLocation: 'Dhaka', days: 2, people: 2, budgetBdt: 15000,
             travelStyle: 'Standard', transportMode: 'Train', travelDate: '2027-01-15', totalEstimatedBdt: 1, destinationIds: [destinations[0].id] };
         assert.equal((await request('/api/user/trips', 'POST', { ...trip, days: -1 }, token)).response.status, 400);
@@ -139,6 +172,8 @@ test('backend modules, authorization, validation, rate limiting and restart pers
         // A second traveler cannot read or delete someone else's trip.
         const other = await request('/api/auth/register', 'POST', { email: 'other-' + email, name: 'Other', password });
         assert.equal(other.response.status, 201);
+        assert.deepEqual(other.data.user.districtQuestProgress,{});
+        assert.equal((await request(visitPath,'POST',{},other.data.token)).response.status,409);
         assert.deepEqual((await request('/api/user/trips', 'GET', undefined, other.data.token)).data, []);
         assert.equal((await request('/api/user/trips/' + saved.data.id, 'DELETE', undefined, other.data.token)).response.status, 404);
 
@@ -148,6 +183,10 @@ test('backend modules, authorization, validation, rate limiting and restart pers
         assert.equal(persistedTrips[0].id, saved.data.id);
         assert.equal(persistedTrips[0].totalEstimatedBdt, estimate.data.costs.totalBdt);
         assert.ok((await request('/api/auth/me', 'GET', undefined, token)).data.user.savedDestinationIds.includes(destinations[0].id));
+        const reloadedUser = (await request('/api/auth/me','GET',undefined,token)).data.user;
+        assert.equal(reloadedUser.districtQuestProgress['dist-dhaka'].completedAt,earnedAt);
+        assert.deepEqual(reloadedUser.districtQuestProgress['dist-sylhet'].completedTaskIds,[sylhet.tasks[0].id]);
+        assert.equal(reloadedUser.districtQuestProgress['dist-sylhet'].completedAt,null);
         const loggedIn = await request('/api/auth/login', 'POST', { email, password });
         assert.equal(loggedIn.response.status, 200);
         const suspension = await request('/api/admin/users/' + registered.data.user.id, 'PATCH', { isSuspended: true }, admin.data.token);

@@ -1,4 +1,5 @@
 import { db } from '../db.js';
+import { getDistrictQuest } from '../districtQuests.js';
 
 export function registerCatalogueRoutes(app) {
     function findDistrictRecord(identifier) {
@@ -64,7 +65,7 @@ export function registerCatalogueRoutes(app) {
             const nearby = db.districts
                 .filter((d) => d.divisionId === district.divisionId && d.id !== district.id)
                 .slice(0, 4);
-            res.json({ ...district, division, destinations, foods, nearby });
+            res.json({ ...district, division, destinations, foods, nearby, quest: getDistrictQuest(district.id) });
             return;
         }
         let list = db.districts;
@@ -95,7 +96,7 @@ export function registerCatalogueRoutes(app) {
         const nearby = db.districts
             .filter((d) => d.divisionId === district.divisionId && d.id !== district.id)
             .slice(0, 4);
-        res.json({ ...district, division, destinations, foods, nearby });
+        res.json({ ...district, division, destinations, foods, nearby, quest: getDistrictQuest(district.id) });
     });
     // --- DESTINATIONS ---
     app.get('/api/destinations', (req, res) => {

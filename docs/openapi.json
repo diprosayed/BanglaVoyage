@@ -401,7 +401,7 @@
     },
     "/api/districts/{id}": {
       "get": {
-        "summary": "District with related destinations, foods and nearby districts",
+        "summary": "District with travel quest, related destinations, foods and nearby districts",
         "tags": [
           "Discovery"
         ],
@@ -884,7 +884,7 @@
     },
     "/api/user/visited-districts/{id}": {
       "post": {
-        "summary": "Toggle visited district",
+        "summary": "Complete district quest and mark district visited (idempotent)",
         "tags": [
           "My Journey"
         ],
@@ -918,6 +918,12 @@
                           }
                         }
                       }
+                    },
+                    "districtQuestProgress": {
+                      "$ref": "#/components/schemas/DistrictQuestProgress"
+                    },
+                    "newlyEarned": {
+                      "type": "boolean"
                     }
                   }
                 }
@@ -936,6 +942,16 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Quest incomplete or already finished",
             "content": {
               "application/json": {
                 "schema": {
@@ -962,7 +978,8 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "description": "All district quest tasks must already be checked. A successful request records the visit and unlocks one sticker. Earlier visits and stamps are preserved."
       }
     },
     "/api/user/trips": {
@@ -2293,6 +2310,135 @@
           }
         }
       }
+    },
+    "/api/user/district-quests/{id}": {
+      "patch": {
+        "summary": "Save completion status of one district quest task",
+        "tags": [
+          "My Journey"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "visitedDistrictIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "passportStamps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "stampName": {
+                            "type": "string"
+                          },
+                          "district": {
+                            "type": "string"
+                          },
+                          "stampedAt": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "districtQuestProgress": {
+                      "$ref": "#/components/schemas/DistrictQuestProgress"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Quest incomplete or already finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid task or checked value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Task IDs must match the district quest catalogue. Completed quests are locked.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "taskId",
+                  "checked"
+                ],
+                "properties": {
+                  "taskId": {
+                    "type": "string"
+                  },
+                  "checked": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2378,6 +2524,34 @@
           },
           "destinationCount": {
             "type": "integer"
+          },
+          "quest": {
+            "type": "object",
+            "description": "Included in district detail responses",
+            "properties": {
+              "stickerUrl": {
+                "type": "string"
+              },
+              "tasks": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 5,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "en": {
+                      "type": "string"
+                    },
+                    "bn": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "required": [
@@ -2581,6 +2755,9 @@
                 }
               }
             }
+          },
+          "districtQuestProgress": {
+            "$ref": "#/components/schemas/DistrictQuestProgress"
           }
         },
         "required": [
@@ -3251,6 +3428,29 @@
           "startLocation",
           "destinationIds"
         ]
+      },
+      "DistrictQuestProgress": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "required": [
+            "completedTaskIds",
+            "completedAt"
+          ],
+          "properties": {
+            "completedTaskIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "completedAt": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true
+            }
+          }
+        }
       }
     }
   }

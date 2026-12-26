@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Award, Bookmark, MapPin, Trash2, LogOut, CheckCircle2, Compass, Map, Utensils, Luggage, Search, ChevronRight, Plus, Target, Check, Lock, Shield } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage.jsx';
+import { DistrictStickerBook } from '../components/DistrictStickerBook.jsx';
 import { calculateTravelStats } from '../utils/tripOptimizer.js';
-export const ProfilePage = ({ lang, user, districts, divisions, onToggleVisitedDistrict, destinations, foods, onAuthSuccess, onLogout, onNavigate, }) => {
+export const ProfilePage = ({ lang, user, districts, divisions, destinations, foods, onAuthSuccess, onLogout, onNavigate, }) => {
     const [authMode, setAuthMode] = useState('login');
     const [email, setEmail] = useState('');
     const [name, setName] = useState('');
@@ -13,7 +14,6 @@ export const ProfilePage = ({ lang, user, districts, divisions, onToggleVisitedD
     const [districtQuery, setDistrictQuery] = useState('');
     const [divisionFilter, setDivisionFilter] = useState('all');
     const [visitFilter, setVisitFilter] = useState('all');
-    const [pendingDistrict, setPendingDistrict] = useState(null);
     const [showTracker, setShowTracker] = useState(false);
     useEffect(() => {
         let active = true;
@@ -32,17 +32,6 @@ export const ProfilePage = ({ lang, user, districts, divisions, onToggleVisitedD
         }
         return () => { active = false; };
     }, [user?.id]);
-    const toggleDistrict = async (id) => {
-        if (pendingDistrict)
-            return;
-        setPendingDistrict(id);
-        try {
-            await onToggleVisitedDistrict(id);
-        }
-        finally {
-            setPendingDistrict(null);
-        }
-    };
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
@@ -188,7 +177,7 @@ export const ProfilePage = ({ lang, user, districts, divisions, onToggleVisitedD
             <p className="mt-2 text-xs text-emerald-100/80">{remaining === 0 ? 'You have explored every district!' : `${remaining} districts still waiting to be explored.`}</p>
           </div>
           <div className="flex flex-wrap md:flex-col gap-2">
-            <button type="button" onClick={() => { setShowTracker(true); requestAnimationFrame(() => document.getElementById('district-tracker')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }} className="bg-white text-[#006A4E] hover:bg-emerald-50 py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2"><Plus className="size-4"/> Mark visited districts</button>
+            <button type="button" onClick={() => { setShowTracker(true); requestAnimationFrame(() => document.getElementById('district-tracker')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }} className="bg-white text-[#006A4E] hover:bg-emerald-50 py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2"><Plus className="size-4"/> Open district quests</button>
             <button type="button" onClick={() => onNavigate('planner')} className="border border-white/30 hover:bg-white/10 py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"><Compass className="size-4"/> Plan a trip</button>
           </div>
         </div>
@@ -234,7 +223,7 @@ export const ProfilePage = ({ lang, user, districts, divisions, onToggleVisitedD
       {/* District check-in controls */}
       <section id="district-tracker" className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 scroll-mt-24">
         <div className="flex flex-wrap justify-between gap-3 items-center">
-          <div><h2 className="text-lg font-bold flex gap-2 items-center"><MapPin className="size-5 text-[#006A4E]"/> District tracker</h2><p className="text-xs text-slate-500 mt-1">Mark districts you have actually visited. Your progress updates automatically.</p></div>
+          <div><h2 className="text-lg font-bold flex gap-2 items-center"><MapPin className="size-5 text-[#006A4E]"/> District tracker</h2><p className="text-xs text-slate-500 mt-1">Open a district quest and complete its checklist to mark it visited.</p></div>
           <button type="button" aria-expanded={showTracker} onClick={() => setShowTracker(v => !v)} className="px-3 py-2 rounded-xl border border-[#006A4E]/30 text-[#006A4E] font-semibold text-xs">{showTracker ? 'Hide tracker' : 'Manage districts'}</button>
         </div>
         {showTracker && <div className="mt-5 space-y-4">
@@ -243,16 +232,18 @@ export const ProfilePage = ({ lang, user, districts, divisions, onToggleVisitedD
             <select aria-label="Filter division" value={divisionFilter} onChange={e => setDivisionFilter(e.target.value)} className="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white"><option value="all">All divisions</option>{divisions.map(d => <option key={d.id} value={d.id}>{getName(d)}</option>)}</select>
             <select aria-label="Filter visit status" value={visitFilter} onChange={e => setVisitFilter(e.target.value)} className="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white"><option value="all">All districts</option><option value="visited">Visited</option><option value="remaining">Not visited</option></select>
           </div>
-          <p className="text-xs text-slate-500">{filteredDistricts.length} districts · select to toggle visit status</p>
+          <p className="text-xs text-slate-500">{filteredDistricts.length} districts · select to open district quest</p>
           {filteredDistricts.length === 0 && <p className="text-sm text-slate-500 py-3">No matching districts.</p>}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">{filteredDistricts.map(d => <button key={d.id} type="button" disabled={pendingDistrict !== null} aria-pressed={visited.has(d.id)} onClick={() => toggleDistrict(d.id)} className={`text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border disabled:opacity-70 ${visited.has(d.id) ? 'bg-emerald-50 border-emerald-300 text-[#006A4E]' : 'border-slate-200 text-slate-700 hover:border-emerald-500'}`}><span className="truncate">{getName(d)}</span>{visited.has(d.id) ? <Check className="size-4 shrink-0"/> : <Plus className="size-4 shrink-0 text-slate-400"/>}</button>)}</div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">{filteredDistricts.map(d => <button key={d.id} type="button" onClick={() => onNavigate('district', d.id)} className={`text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border disabled:opacity-70 ${visited.has(d.id) ? 'bg-emerald-50 border-emerald-300 text-[#006A4E]' : 'border-slate-200 text-slate-700 hover:border-emerald-500'}`}><span className="truncate">{getName(d)}</span>{visited.has(d.id) ? <Check className="size-4 shrink-0"/> : <Plus className="size-4 shrink-0 text-slate-400"/>}</button>)}</div>
         </div>}
       </section>
 
-      {/* Earned stamp history */}
+      <DistrictStickerBook key={user.id} districts={districts} divisions={divisions} user={user} lang={lang} onNavigate={onNavigate}/>
+
+      {/* Earned stamp history (including legacy visits) */}
       <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
-        <div className="flex justify-between gap-3 items-center"><div><h2 className="text-lg font-bold flex items-center gap-2"><Award className="size-5 text-[#006A4E]"/> Bangladesh Travel Passport</h2><p className="text-xs text-slate-500 mt-1">Souvenir stamps earned from district check-ins. Previously earned stamps remain in your history.</p></div><span className="rounded-full py-1 px-3 bg-emerald-50 text-[#006A4E] text-xs font-bold whitespace-nowrap">{stamps.length} stamps</span></div>
-        {stamps.length === 0 ? <p className="text-sm text-slate-500">Mark your first visited district to collect a stamp.</p> : <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">{stamps.map((stamp, i) => <div key={stamp.district + stamp.stampName + i} className="border-2 border-dashed border-[#006A4E]/35 rounded-xl p-3 bg-emerald-50/50 text-center"><Award className="size-7 text-[#006A4E] mx-auto mb-2"/><div className="font-bold text-xs">{stamp.stampName}</div><div className="text-[11px] text-slate-500 mt-1">{stamp.stampedAt}</div></div>)}</div>}
+        <div className="flex justify-between gap-3 items-center"><div><h2 className="text-lg font-bold flex items-center gap-2"><Award className="size-5 text-[#006A4E]"/> Bangladesh Travel Passport</h2><p className="text-xs text-slate-500 mt-1">Original passport stamp history, including visits recorded before district quests were introduced.</p></div><span className="rounded-full py-1 px-3 bg-emerald-50 text-[#006A4E] text-xs font-bold whitespace-nowrap">{stamps.length} stamps</span></div>
+        {stamps.length === 0 ? <p className="text-sm text-slate-500">Complete a district quest to collect a passport stamp.</p> : <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">{stamps.map((stamp, i) => <div key={stamp.district + stamp.stampName + i} className="border-2 border-dashed border-[#006A4E]/35 rounded-xl p-3 bg-emerald-50/50 text-center"><Award className="size-7 text-[#006A4E] mx-auto mb-2"/><div className="font-bold text-xs">{stamp.stampName}</div><div className="text-[11px] text-slate-500 mt-1">{stamp.stampedAt}</div></div>)}</div>}
       </section>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">

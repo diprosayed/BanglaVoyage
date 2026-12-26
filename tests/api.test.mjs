@@ -119,12 +119,20 @@ test('React REST API, registration, trip and bookmark persistence across restart
     assert.equal((await fetch(base+'/api/countries')).status,404);
     assert.equal((await fetch(base+'/api/user/visited-countries/BD',{method:'POST',headers:{Authorization:'Bearer '+token}})).status,404);
     assert.equal((await fetch(base+'/api/user/visited-districts/not-a-district',{method:'POST',headers:{Authorization:'Bearer '+token}})).status,404);
+    const quest = (await request('/api/districts/dist-sylhet')).quest;
+    assert.equal(quest.tasks.length, 3);
+    assert.equal((await fetch(base+'/api/user/visited-districts/dist-sylhet',{method:'POST',headers:{Authorization:'Bearer '+token}})).status,409);
+    for (const task of quest.tasks)
+        await request('/api/user/district-quests/dist-sylhet','PATCH',{taskId:task.id,checked:true},token);
     const visit = await request('/api/user/visited-districts/dist-sylhet','POST',{},token);
     assert.deepEqual(visit.visitedDistrictIds,['dist-sylhet']);
     assert.equal(visit.passportStamps.length,1);
-    assert.deepEqual((await request('/api/user/visited-districts/dist-sylhet','POST',{},token)).visitedDistrictIds,[]);
+    assert.ok(visit.districtQuestProgress['dist-sylhet'].completedAt);
+    assert.equal(visit.newlyEarned,true);
     const recheck = await request('/api/user/visited-districts/dist-sylhet','POST',{},token);
+    assert.deepEqual(recheck.visitedDistrictIds,['dist-sylhet']);
     assert.equal(recheck.passportStamps.length,1);
+    assert.equal(recheck.newlyEarned,false);
     const bookmark = await request('/api/user/saved-destinations/'+dests[0].id,'POST',{},token);
     assert.ok(bookmark.savedDestinationIds.includes(dests[0].id));
     const foodBookmark = await request('/api/user/saved-foods/food-1','POST',{},token);
@@ -166,6 +174,7 @@ test('React REST API, registration, trip and bookmark persistence across restart
     assert.deepEqual(login.user.savedFoodIds,['food-1']);
     assert.deepEqual(login.user.visitedDistrictIds,['dist-sylhet']);
     assert.equal(login.user.passportStamps.length,1);
+    assert.equal(login.user.districtQuestProgress['dist-sylhet'].completedAt,visit.districtQuestProgress['dist-sylhet'].completedAt);
     assert.equal(login.user.visitedCountryCodes,undefined);
     assert.equal((await request('/api/destinations/dest-csv-174')).imageUrl,dests.find(d=>d.id==='dest-csv-174').imageUrl);
     assert.equal((await request('/api/destinations/dest-csv-100')).imageUrl,'/public/images/custom/haripur.jpg');

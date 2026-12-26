@@ -1,0 +1,1282 @@
+{
+  "dist-dhaka": {
+    "tasks": [
+      {
+        "id": "dest-5-a",
+        "en": "Observe the distinctive architecture of Lalbagh Fort from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে লালবাগ কেল্লা-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-38-h",
+        "en": "Learn the history of Ahsan Manzil, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে আহসান মঞ্জিল-এর ইতিহাস জানুন।"
+      },
+      {
+        "id": "dest-csv-7-r",
+        "en": "See the waterside scenery around Sadarghat River Port from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে সদরঘাট নদীবন্দর-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-dhaka.webp"
+  },
+  "dist-gazipur": {
+    "tasks": [
+      {
+        "id": "dest-40-w",
+        "en": "Explore the nature at Bhawal National Park from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে ভাওয়াল জাতীয় উদ্যান-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-csv-10-w",
+        "en": "Explore the nature at Gazipur Safari Park from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে গাজীপুর সাফারি পার্ক-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-csv-11-g",
+        "en": "Enjoy the plants, flowers or landscaped grounds at Nuhash Polli where access is permitted.",
+        "bn": "প্রবেশের অনুমতি থাকলে নুহাশ পল্লী-এর গাছপালা, ফুল বা সাজানো প্রাঙ্গণ উপভোগ করুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-gazipur.webp"
+  },
+  "dist-narayanganj": {
+    "tasks": [
+      {
+        "id": "dest-37-q",
+        "en": "Visit the permitted public area of Panam City (Sonargaon) and discover its history or cultural importance.",
+        "bn": "পানাম নগর-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-13-c",
+        "en": "Learn one local cultural tradition associated with Folk Arts and Crafts Museum.",
+        "bn": "বাংলাদেশ লোক ও কারুশিল্প জাদুঘর-এর সঙ্গে জড়িত একটি স্থানীয় সাংস্কৃতিক ঐতিহ্য সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-14-h",
+        "en": "Learn the history of Hajiganj Fort, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে হাজীগঞ্জ দুর্গ-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-narayanganj.webp"
+  },
+  "dist-tangail": {
+    "tasks": [
+      {
+        "id": "dest-42-a",
+        "en": "Observe the distinctive architecture of 201 Dome Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে ২০১ গম্বুজ মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-42-h",
+        "en": "Learn the history of Mohera Zamindar Bari, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে মহেড়া জমিদারবাড়ি-এর ইতিহাস জানুন।"
+      },
+      {
+        "id": "dest-csv-45-n",
+        "en": "Enjoy and observe the landscape at Madhupur National Park from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে মধুপুর জাতীয় উদ্যান-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-tangail.webp"
+  },
+  "dist-kishoreganj": {
+    "tasks": [
+      {
+        "id": "dest-41-r",
+        "en": "See the waterside scenery around Nikli Haor from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে নিকলী হাওর-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-38-n",
+        "en": "Enjoy and observe the landscape at Itna–Mithamain–Austagram Road from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে ইটনা-মিঠামইন-অষ্টগ্রাম সড়ক-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-40-h",
+        "en": "Learn the history of Jangalbari Fort, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে জঙ্গলবাড়ি দুর্গ-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-kishoreganj.webp"
+  },
+  "dist-manikganj": {
+    "tasks": [
+      {
+        "id": "dest-43-a",
+        "en": "Observe the distinctive architecture of Baliati Zamindar Bari from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে বালিয়াটি জমিদারবাড়ি-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-19-h",
+        "en": "Learn the history of Teota Zamindar Bari, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে তেওতা জমিদারবাড়ি-এর ইতিহাস জানুন।"
+      },
+      {
+        "id": "dest-csv-20-r",
+        "en": "See the waterside scenery around Aricha Ghat from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে আরিচা ঘাট-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-manikganj.webp"
+  },
+  "dist-munshiganj": {
+    "tasks": [
+      {
+        "id": "dest-csv-21-h",
+        "en": "Visit the permitted public area of Idrakpur Fort and discover its history or cultural importance.",
+        "bn": "ইদ্রাকপুর দুর্গ-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-23-r",
+        "en": "See the waterside scenery around Mawa Ghat & Padma Bridge View from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে মাওয়া ঘাট ও পদ্মা সেতু-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-24-n",
+        "en": "Enjoy and observe the landscape at Arial Beel from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে আড়িয়াল বিল-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-munshiganj.webp"
+  },
+  "dist-narsingdi": {
+    "tasks": [
+      {
+        "id": "dest-csv-16-q",
+        "en": "Visit the permitted public area of Wari-Bateshwar and discover its history or cultural importance.",
+        "bn": "উয়ারী-বটেশ্বর-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-17-v",
+        "en": "Visit Dream Holiday Park and identify a distinctive feature from a permitted public area.",
+        "bn": "ড্রিম হলিডে পার্ক ঘুরে অনুমোদিত জনসাধারণের স্থান থেকে একটি বিশেষ বৈশিষ্ট্য খুঁজে দেখুন।"
+      },
+      {
+        "id": "dest-csv-16-h",
+        "en": "Learn the history of Wari-Bateshwar, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে উয়ারী-বটেশ্বর-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-narsingdi.webp"
+  },
+  "dist-faridpur": {
+    "tasks": [
+      {
+        "id": "dest-csv-25-l",
+        "en": "Visit the permitted public area of Poet Jasimuddin’s House and discover its history or cultural importance.",
+        "bn": "পল্লিকবি জসীমউদ্দীনের বাড়ি-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-26-a",
+        "en": "Observe the distinctive architecture of Mathurapur Deul from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে মথুরাপুর দেউল-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-27-p",
+        "en": "Respectfully discover the cultural or religious significance of Satoir Mosque, observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে সাতৈর মসজিদ-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-faridpur.webp"
+  },
+  "dist-gopalganj": {
+    "tasks": [
+      {
+        "id": "dest-csv-28-h",
+        "en": "Visit the permitted public area of Mausoleum of Sheikh Mujibur Rahman and discover its history or cultural importance.",
+        "bn": "শেখ মুজিবুর রহমানের সমাধিসৌধ-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-29-p",
+        "en": "Respectfully discover the cultural or religious significance of Orakandi Thakurbari, observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে ওড়াকান্দি ঠাকুরবাড়ি-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-29-c",
+        "en": "Learn one local cultural tradition associated with Orakandi Thakurbari.",
+        "bn": "ওড়াকান্দি ঠাকুরবাড়ি-এর সঙ্গে জড়িত একটি স্থানীয় সাংস্কৃতিক ঐতিহ্য সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-gopalganj.webp"
+  },
+  "dist-madaripur": {
+    "tasks": [
+      {
+        "id": "dest-csv-30-n",
+        "en": "Enjoy and observe the landscape at Shakuni Lake from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে শকুনি লেক-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-31-a",
+        "en": "Observe the distinctive architecture of Khalia Rajaram Temple from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে খালিয়া রাজারাম মন্দির-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-32-w",
+        "en": "Explore the nature at Charmuguria from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে চরমুগরিয়া-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-madaripur.webp"
+  },
+  "dist-rajbari": {
+    "tasks": [
+      {
+        "id": "dest-csv-33-r",
+        "en": "See the waterside scenery around Godar Bazar Padma Riverbank from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে গোদার বাজার পদ্মার পাড়-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-34-a",
+        "en": "Observe the distinctive architecture of Nalia Jor Bangla Temple from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে নলিয়া জোড়বাংলা মন্দির-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-34-h",
+        "en": "Learn the history of Nalia Jor Bangla Temple, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে নলিয়া জোড়বাংলা মন্দির-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-rajbari.webp"
+  },
+  "dist-shariatpur": {
+    "tasks": [
+      {
+        "id": "dest-csv-35-r",
+        "en": "See the waterside scenery around Padma Bridge (Janjira end) from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে পদ্মা সেতু (জাজিরা প্রান্ত)-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-36-a",
+        "en": "Observe the distinctive architecture of Dhanuka Manasa Bari from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে ধানুকা মনসাবাড়ি-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-36-h",
+        "en": "Learn the history of Dhanuka Manasa Bari, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে ধানুকা মনসাবাড়ি-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-shariatpur.webp"
+  },
+  "dist-chattogram": {
+    "tasks": [
+      {
+        "id": "dest-30-b",
+        "en": "Walk along an allowed, safe stretch of Patenga Sea Beach and take in the coastal scenery.",
+        "bn": "পতেঙ্গা সমুদ্রসৈকত-এর নিরাপদ ও অনুমোদিত অংশে হেঁটে উপকূলীয় দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-31-n",
+        "en": "Enjoy and observe the landscape at Foy’s Lake from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে ফয়’স লেক-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-50-h",
+        "en": "Learn the history of Chittagong War Cemetery, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে চট্টগ্রাম ওয়ার সিমেট্রি-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-chattogram.webp"
+  },
+  "dist-cox-s-bazar": {
+    "tasks": [
+      {
+        "id": "dest-1-b",
+        "en": "Walk along an allowed, safe stretch of Cox’s Bazar Sea Beach and take in the coastal scenery.",
+        "bn": "কক্সবাজার সমুদ্রসৈকত-এর নিরাপদ ও অনুমোদিত অংশে হেঁটে উপকূলীয় দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-34-n",
+        "en": "Enjoy and observe the landscape at Inani Beach from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে ইনানী সমুদ্রসৈকত-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-61-c",
+        "en": "Learn one local cultural tradition associated with Ramu Buddhist Monasteries.",
+        "bn": "রামুর বৌদ্ধবিহার-এর সঙ্গে জড়িত একটি স্থানীয় সাংস্কৃতিক ঐতিহ্য সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-cox-s-bazar.webp"
+  },
+  "dist-rangamati": {
+    "tasks": [
+      {
+        "id": "dest-2-n",
+        "en": "Enjoy and observe the landscape at Sajek Valley from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে সাজেক ভ্যালি-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-26-r",
+        "en": "See the waterside scenery around Kaptai Lake from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে কাপ্তাই লেক-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-72-v",
+        "en": "Visit Hanging Bridge (Jhulonto Setu) and identify a distinctive feature from a permitted public area.",
+        "bn": "ঝুলন্ত সেতু (রাঙামাটি) ঘুরে অনুমোদিত জনসাধারণের স্থান থেকে একটি বিশেষ বৈশিষ্ট্য খুঁজে দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-rangamati.webp"
+  },
+  "dist-bandarban": {
+    "tasks": [
+      {
+        "id": "dest-23-n",
+        "en": "Enjoy and observe the landscape at Nilgiri Hills from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে নীলগিরি পাহাড়-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-64-n",
+        "en": "Enjoy and observe the landscape at Nilachal from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে নীলাচল-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-65-p",
+        "en": "Respectfully discover the cultural or religious significance of Buddha Dhatu Jadi (Golden Temple), observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে বুদ্ধ ধাতু জাদি (স্বর্ণমন্দির)-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-bandarban.webp"
+  },
+  "dist-khagrachhari": {
+    "tasks": [
+      {
+        "id": "dest-29-n",
+        "en": "Enjoy and observe the landscape at Risang Waterfall from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে রিছাং ঝরনা-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-79-n",
+        "en": "Enjoy and observe the landscape at Debota Pukur from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে দেবতা পুকুর-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-80-v",
+        "en": "Visit Hanging Bridge (Khagrachhari) and identify a distinctive feature from a permitted public area.",
+        "bn": "ঝুলন্ত সেতু (খাগড়াছড়ি) ঘুরে অনুমোদিত জনসাধারণের স্থান থেকে একটি বিশেষ বৈশিষ্ট্য খুঁজে দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-khagrachhari.webp"
+  },
+  "dist-cumilla": {
+    "tasks": [
+      {
+        "id": "dest-csv-81-q",
+        "en": "Visit the permitted public area of Shalban Vihara and discover its history or cultural importance.",
+        "bn": "শালবন বিহার-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-82-m",
+        "en": "Discover a notable artwork, exhibit or story associated with Mainamati Museum.",
+        "bn": "ময়নামতি জাদুঘর-এর সঙ্গে সম্পর্কিত একটি উল্লেখযোগ্য শিল্পকর্ম, প্রদর্শনী বা গল্প সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-84-n",
+        "en": "Enjoy and observe the landscape at Dharmasagar Dighi from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে ধর্মসাগর দিঘি-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-cumilla.webp"
+  },
+  "dist-feni": {
+    "tasks": [
+      {
+        "id": "dest-csv-85-r",
+        "en": "See the waterside scenery around Muhuri Project from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে মুহুরী প্রকল্প-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-86-n",
+        "en": "Enjoy and observe the landscape at Bijoy Singh Dighi from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে বিজয় সিংহ দিঘি-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-87-a",
+        "en": "Observe the distinctive architecture of Chandgazi Bhuiyan Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে চাঁদগাজী ভূঞা মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-feni.webp"
+  },
+  "dist-noakhali": {
+    "tasks": [
+      {
+        "id": "dest-14-w",
+        "en": "Explore the nature at Nijhum Dwip from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে নিঝুম দ্বীপ-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-csv-89-h",
+        "en": "Learn the history of Gandhi Ashram, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে গান্ধী আশ্রম-এর ইতিহাস জানুন।"
+      },
+      {
+        "id": "dest-csv-90-a",
+        "en": "Observe the distinctive architecture of Bajra Shahi Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে বজরা শাহী মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-noakhali.webp"
+  },
+  "dist-lakshmipur": {
+    "tasks": [
+      {
+        "id": "dest-csv-91-r",
+        "en": "See the waterside scenery around Alexander Meghna Riverbank from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে আলেকজান্ডার মেঘনা নদীর পাড়-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-92-n",
+        "en": "Enjoy and observe the landscape at Khoa Sagar Dighi from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে খোয়া সাগর দিঘি-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-93-h",
+        "en": "Learn the history of Dalal Bazar Zamindar Bari, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে দালাল বাজার জমিদারবাড়ি-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-lakshmipur.webp"
+  },
+  "dist-chandpur": {
+    "tasks": [
+      {
+        "id": "dest-csv-94-r",
+        "en": "See the waterside scenery around Boro Station Molhead from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে বড় স্টেশন মোলহেড-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-95-a",
+        "en": "Observe the distinctive architecture of Hajiganj Boro Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে হাজীগঞ্জ বড় মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-96-h",
+        "en": "Learn the history of Rupsha Zamindar Bari, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে রূপসা জমিদারবাড়ি-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-chandpur.webp"
+  },
+  "dist-brahmanbaria": {
+    "tasks": [
+      {
+        "id": "dest-csv-97-a",
+        "en": "Observe the distinctive architecture of Arifail Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে আড়িফাইল মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-98-p",
+        "en": "Respectfully discover the cultural or religious significance of Kalbhairab Temple, observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে কালভৈরব মন্দির-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-100-h",
+        "en": "Learn the history of Haripur Zamindar Bari, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে হরিপুর জমিদারবাড়ি-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-brahmanbaria.webp"
+  },
+  "dist-sylhet": {
+    "tasks": [
+      {
+        "id": "dest-4-w",
+        "en": "Explore the nature at Ratargul Swamp Forest from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে রাতারগুল জলাবন-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-16-n",
+        "en": "Enjoy and observe the landscape at Jaflong from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে জাফলং-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-17-r",
+        "en": "See the waterside scenery around Lalakhal from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে লালাখাল-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-sylhet.webp"
+  },
+  "dist-moulvibazar": {
+    "tasks": [
+      {
+        "id": "dest-7-t",
+        "en": "Observe the tea-growing landscape and learn how tea is produced at Sreemangal Tea Gardens.",
+        "bn": "শ্রীমঙ্গলের চা-বাগান-এর চা-বাগানের দৃশ্য দেখুন এবং চা উৎপাদন সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-20-w",
+        "en": "Explore the nature at Lawachara National Park from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে লাউয়াছড়া জাতীয় উদ্যান-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-csv-191-n",
+        "en": "Enjoy and observe the landscape at Madhabpur Lake from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে মাধবপুর লেক-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-moulvibazar.webp"
+  },
+  "dist-sunamganj": {
+    "tasks": [
+      {
+        "id": "dest-6-r",
+        "en": "See the waterside scenery around Tanguar Haor from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে টাঙ্গুয়ার হাওর-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-19-n",
+        "en": "Enjoy and observe the landscape at Niladri Lake (Shaheed Siraj Lake) from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে নীলাদ্রি লেক (শহীদ সিরাজ লেক)-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-200-m",
+        "en": "Discover a notable artwork, exhibit or story associated with Hason Raja Museum.",
+        "bn": "হাসন রাজা জাদুঘর-এর সঙ্গে সম্পর্কিত একটি উল্লেখযোগ্য শিল্পকর্ম, প্রদর্শনী বা গল্প সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-sunamganj.webp"
+  },
+  "dist-habiganj": {
+    "tasks": [
+      {
+        "id": "dest-csv-192-w",
+        "en": "Explore the nature at Satchari National Park from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে সাতছড়ি জাতীয় উদ্যান-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-csv-194-t",
+        "en": "Observe the tea-growing landscape and learn how tea is produced at Teliapara Tea Estate & Memorial.",
+        "bn": "তেলিয়াপাড়া চা-বাগান ও স্মৃতিসৌধ-এর চা-বাগানের দৃশ্য দেখুন এবং চা উৎপাদন সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-195-p",
+        "en": "Respectfully discover the cultural or religious significance of Bithangal Akhra, observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে বিথঙ্গল আখড়া-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-habiganj.webp"
+  },
+  "dist-barishal": {
+    "tasks": [
+      {
+        "id": "dest-csv-157-n",
+        "en": "Enjoy and observe the landscape at Durga Sagar Dighi from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে দুর্গাসাগর দিঘি-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-158-a",
+        "en": "Observe the distinctive architecture of Guthia Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে গুঠিয়া মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-159-a",
+        "en": "Observe the distinctive architecture of Oxford Mission Church from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে অক্সফোর্ড মিশন গির্জা-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-barishal.webp"
+  },
+  "dist-patuakhali": {
+    "tasks": [
+      {
+        "id": "dest-12-b",
+        "en": "Walk along an allowed, safe stretch of Kuakata Sea Beach and take in the coastal scenery.",
+        "bn": "কুয়াকাটা সমুদ্রসৈকত-এর নিরাপদ ও অনুমোদিত অংশে হেঁটে উপকূলীয় দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-162-p",
+        "en": "Respectfully discover the cultural or religious significance of Misripara Buddhist Temple, observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে মিশ্রিপাড়া বৌদ্ধমন্দির-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-164-n",
+        "en": "Enjoy and observe the landscape at Lebur Char from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে লেবুর চর-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-patuakhali.webp"
+  },
+  "dist-bhola": {
+    "tasks": [
+      {
+        "id": "dest-52-n",
+        "en": "Enjoy and observe the landscape at Monpura Island from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে মনপুরা দ্বীপ-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-165-w",
+        "en": "Explore the nature at Char Kukri Mukri from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে চর কুকরি-মুকরি-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-csv-167-b",
+        "en": "Walk along an allowed, safe stretch of Tarua Sea Beach and take in the coastal scenery.",
+        "bn": "তারুয়া সমুদ্রসৈকত-এর নিরাপদ ও অনুমোদিত অংশে হেঁটে উপকূলীয় দৃশ্য উপভোগ করুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-bhola.webp"
+  },
+  "dist-pirojpur": {
+    "tasks": [
+      {
+        "id": "dest-csv-168-f",
+        "en": "Explore the local produce or trading traditions of Floating Guava Market (Atghar-Kuriana) when accessible.",
+        "bn": "ভাসমান পেয়ারা বাজার (আটঘর-কুড়িয়ানা) প্রবেশযোগ্য হলে স্থানীয় পণ্য বা বাণিজ্যের ঐতিহ্য সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-169-a",
+        "en": "Observe the distinctive architecture of Rayerkathi Zamindar Bari from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে রায়েরকাঠি জমিদারবাড়ি-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-169-h",
+        "en": "Learn the history of Rayerkathi Zamindar Bari, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে রায়েরকাঠি জমিদারবাড়ি-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-pirojpur.webp"
+  },
+  "dist-jhalokati": {
+    "tasks": [
+      {
+        "id": "dest-15-f",
+        "en": "Explore the local produce or trading traditions of Bhimruli Floating Guava Market when accessible.",
+        "bn": "ভীমরুলির ভাসমান পেয়ারা বাজার প্রবেশযোগ্য হলে স্থানীয় পণ্য বা বাণিজ্যের ঐতিহ্য সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-171-a",
+        "en": "Observe the distinctive architecture of Kirtipasha Zamindar Bari from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে কীর্তিপাশা জমিদারবাড়ি-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-172-r",
+        "en": "See the waterside scenery around Gabkhan Bridge from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে গাবখান সেতু-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-jhalokati.webp"
+  },
+  "dist-barguna": {
+    "tasks": [
+      {
+        "id": "dest-csv-173-b",
+        "en": "Walk along an allowed, safe stretch of Shubhasandha Sea Beach and take in the coastal scenery.",
+        "bn": "শুভসন্ধ্যা সমুদ্রসৈকত-এর নিরাপদ ও অনুমোদিত অংশে হেঁটে উপকূলীয় দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-174-w",
+        "en": "Explore the nature at Haringhata Eco Park from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে হরিণঘাটা ইকোপার্ক-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-csv-175-a",
+        "en": "Observe the distinctive architecture of Bibichini Shahi Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে বিবিচিনি শাহী মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-barguna.webp"
+  },
+  "dist-khulna": {
+    "tasks": [
+      {
+        "id": "dest-3-w",
+        "en": "Explore the nature at Sundarbans Mangrove Forest from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে সুন্দরবন ম্যানগ্রোভ বন-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-csv-129-r",
+        "en": "See the waterside scenery around Khan Jahan Ali Bridge (Rupsha Bridge) from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে খান জাহান আলী সেতু (রূপসা সেতু)-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-130-l",
+        "en": "Discover the literary figure or creative heritage associated with Dakshindihi.",
+        "bn": "দক্ষিণডিহি-এর সঙ্গে জড়িত সাহিত্যিক বা সৃজনশীল ঐতিহ্য সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-khulna.webp"
+  },
+  "dist-bagerhat": {
+    "tasks": [
+      {
+        "id": "dest-10-a",
+        "en": "Observe the distinctive architecture of Sixty Dome Mosque (Shat Gombuj) from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে ষাট গম্বুজ মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-133-p",
+        "en": "Respectfully discover the cultural or religious significance of Khan Jahan Ali Mazar, observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে খান জাহান আলীর মাজার-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-135-w",
+        "en": "Explore the nature at Karamjal Wildlife Centre from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে করমজল বন্যপ্রাণী কেন্দ্র-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-bagerhat.webp"
+  },
+  "dist-satkhira": {
+    "tasks": [
+      {
+        "id": "dest-csv-136-w",
+        "en": "Explore the nature at Sundarbans (Satkhira side) from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে সুন্দরবন (সাতক্ষীরা অঞ্চল)-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-csv-137-p",
+        "en": "Respectfully discover the cultural or religious significance of Jashoreshwari Kali Temple, observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে যশোরেশ্বরী কালীমন্দির-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-138-g",
+        "en": "Enjoy the plants, flowers or landscaped grounds at Mozaffar Garden where access is permitted.",
+        "bn": "প্রবেশের অনুমতি থাকলে মোজাফফর গার্ডেন-এর গাছপালা, ফুল বা সাজানো প্রাঙ্গণ উপভোগ করুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-satkhira.webp"
+  },
+  "dist-jashore": {
+    "tasks": [
+      {
+        "id": "dest-csv-139-l",
+        "en": "Visit the permitted public area of Sagardari and discover its history or cultural importance.",
+        "bn": "সাগরদাঁড়ি-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-140-g",
+        "en": "Enjoy the plants, flowers or landscaped grounds at Godkhali Flower Fields where access is permitted.",
+        "bn": "প্রবেশের অনুমতি থাকলে গদখালীর ফুলের ক্ষেত-এর গাছপালা, ফুল বা সাজানো প্রাঙ্গণ উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-141-a",
+        "en": "Observe the distinctive architecture of Chanchra Shiva Temple from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে চাঁচড়া শিবমন্দির-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-jashore.webp"
+  },
+  "dist-kushtia": {
+    "tasks": [
+      {
+        "id": "dest-50-c",
+        "en": "Visit the permitted public area of Lalon Shah Mazar and discover its history or cultural importance.",
+        "bn": "লালন শাহের মাজার-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-51-l",
+        "en": "Discover the literary figure or creative heritage associated with Shilaidaha Kuthibari.",
+        "bn": "শিলাইদহ কুঠিবাড়ি-এর সঙ্গে জড়িত সাহিত্যিক বা সৃজনশীল ঐতিহ্য সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-152-l",
+        "en": "Discover the literary figure or creative heritage associated with Mir Mosharraf Hossain's House.",
+        "bn": "মীর মশাররফ হোসেনের বাড়ি-এর সঙ্গে জড়িত সাহিত্যিক বা সৃজনশীল ঐতিহ্য সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-kushtia.webp"
+  },
+  "dist-jhenaidah": {
+    "tasks": [
+      {
+        "id": "dest-csv-142-n",
+        "en": "Enjoy and observe the landscape at Mallikpur Banyan Tree from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে মল্লিকপুর বটগাছ-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-143-a",
+        "en": "Observe the distinctive architecture of Galakata Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে গলাকাটা মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-144-p",
+        "en": "Respectfully discover the cultural or religious significance of Naldanga Temple, observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে নলডাঙ্গা মন্দির-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-jhenaidah.webp"
+  },
+  "dist-magura": {
+    "tasks": [
+      {
+        "id": "dest-csv-146-a",
+        "en": "Observe the distinctive architecture of Raja Sitaram's Palace from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে রাজা সীতারামের রাজবাড়ি-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-147-n",
+        "en": "Enjoy and observe the landscape at Ram Sagar Dighi from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে রামসাগর দিঘি-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-146-h",
+        "en": "Learn the history of Raja Sitaram's Palace, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে রাজা সীতারামের রাজবাড়ি-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-magura.webp"
+  },
+  "dist-narail": {
+    "tasks": [
+      {
+        "id": "dest-csv-148-m",
+        "en": "Visit the permitted public area of S.M. Sultan Memorial (Shishu Swarga) and discover its history or cultural importance.",
+        "bn": "এস এম সুলতান স্মৃতি সংগ্রহশালা (শিশুস্বর্গ)-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-149-r",
+        "en": "See the waterside scenery around Chitra Riverbank from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে চিত্রা নদীর পাড়-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-148-c",
+        "en": "Learn one local cultural tradition associated with S.M. Sultan Memorial (Shishu Swarga).",
+        "bn": "এস এম সুলতান স্মৃতি সংগ্রহশালা (শিশুস্বর্গ)-এর সঙ্গে জড়িত একটি স্থানীয় সাংস্কৃতিক ঐতিহ্য সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-narail.webp"
+  },
+  "dist-chuadanga": {
+    "tasks": [
+      {
+        "id": "dest-csv-153-h",
+        "en": "Visit the permitted public area of Darshana (Carew & Co.) and discover its history or cultural importance.",
+        "bn": "দর্শনা (কেরু অ্যান্ড কোং)-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-154-a",
+        "en": "Observe the distinctive architecture of Thakurpur Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে ঠাকুরপুর মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-153-c",
+        "en": "Learn one local cultural tradition associated with Darshana (Carew & Co.).",
+        "bn": "দর্শনা (কেরু অ্যান্ড কোং)-এর সঙ্গে জড়িত একটি স্থানীয় সাংস্কৃতিক ঐতিহ্য সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-chuadanga.webp"
+  },
+  "dist-meherpur": {
+    "tasks": [
+      {
+        "id": "dest-csv-155-h",
+        "en": "Visit the permitted public area of Mujibnagar Memorial Complex and discover its history or cultural importance.",
+        "bn": "মুজিবনগর স্মৃতিসৌধ-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-156-a",
+        "en": "Observe the distinctive architecture of Amjhupi Nilkuthi from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে আমঝুপি নীলকুঠি-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-156-h",
+        "en": "Learn the history of Amjhupi Nilkuthi, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে আমঝুপি নীলকুঠি-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-meherpur.webp"
+  },
+  "dist-rajshahi": {
+    "tasks": [
+      {
+        "id": "dest-48-a",
+        "en": "Observe the distinctive architecture of Puthia Temple Complex from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে পুঠিয়া মন্দির কমপ্লেক্স-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-102-m",
+        "en": "Discover a notable artwork, exhibit or story associated with Varendra Research Museum.",
+        "bn": "বরেন্দ্র গবেষণা জাদুঘর-এর সঙ্গে সম্পর্কিত একটি উল্লেখযোগ্য শিল্পকর্ম, প্রদর্শনী বা গল্প সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-103-r",
+        "en": "See the waterside scenery around Padma Riverbank (T-Badh) from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে পদ্মার পাড় (টি-বাঁধ)-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-rajshahi.webp"
+  },
+  "dist-bogura": {
+    "tasks": [
+      {
+        "id": "dest-44-q",
+        "en": "Visit the permitted public area of Mahasthangarh and discover its history or cultural importance.",
+        "bn": "মহাস্থানগড়-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-107-q",
+        "en": "Learn about the archaeological remains and past inhabitants of Gokul Medh (Behula's Basor Ghor).",
+        "bn": "গোকুল মেধ (বেহুলার বাসরঘর)-এর প্রত্নতাত্ত্বিক নিদর্শন ও অতীত অধিবাসীদের সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-108-h",
+        "en": "Learn the history of Vasu Vihara, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে ভাসু বিহার-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-bogura.webp"
+  },
+  "dist-naogaon": {
+    "tasks": [
+      {
+        "id": "dest-11-q",
+        "en": "Visit the permitted public area of Somapura Mahavihara (Paharpur) and discover its history or cultural importance.",
+        "bn": "সোমপুর মহাবিহার (পাহাড়পুর)-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-110-a",
+        "en": "Observe the distinctive architecture of Kusumba Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে কুসুম্বা মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-112-l",
+        "en": "Discover the literary figure or creative heritage associated with Patisar Kuthibari.",
+        "bn": "পতিসর কুঠিবাড়ি-এর সঙ্গে জড়িত সাহিত্যিক বা সৃজনশীল ঐতিহ্য সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-naogaon.webp"
+  },
+  "dist-natore": {
+    "tasks": [
+      {
+        "id": "dest-49-a",
+        "en": "Observe the distinctive architecture of Uttara Ganabhaban from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে উত্তরা গণভবন-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-113-h",
+        "en": "Learn the history of Natore Rajbari, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে নাটোর রাজবাড়ি-এর ইতিহাস জানুন।"
+      },
+      {
+        "id": "dest-csv-115-n",
+        "en": "Enjoy and observe the landscape at Chalan Beel from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে চলনবিল-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-natore.webp"
+  },
+  "dist-chapainawabganj": {
+    "tasks": [
+      {
+        "id": "dest-csv-116-a",
+        "en": "Observe the distinctive architecture of Choto Sona Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে ছোট সোনা মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-118-h",
+        "en": "Learn the history of Tahkhana Complex, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে তাহখানা কমপ্লেক্স-এর ইতিহাস জানুন।"
+      },
+      {
+        "id": "dest-csv-119-f",
+        "en": "Explore the local produce or trading traditions of Kansat Mango Market when accessible.",
+        "bn": "কানসাট আমের বাজার প্রবেশযোগ্য হলে স্থানীয় পণ্য বা বাণিজ্যের ঐতিহ্য সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-chapainawabganj.webp"
+  },
+  "dist-pabna": {
+    "tasks": [
+      {
+        "id": "dest-csv-120-r",
+        "en": "See the waterside scenery around Hardinge Bridge from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে হার্ডিঞ্জ সেতু-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-121-a",
+        "en": "Observe the distinctive architecture of Jor Bangla Temple from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে জোড়বাংলা মন্দির-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-122-c",
+        "en": "Learn one local cultural tradition associated with Suchitra Sen's Ancestral House.",
+        "bn": "সুচিত্রা সেনের পৈতৃক বাড়ি-এর সঙ্গে জড়িত একটি স্থানীয় সাংস্কৃতিক ঐতিহ্য সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-pabna.webp"
+  },
+  "dist-sirajganj": {
+    "tasks": [
+      {
+        "id": "dest-csv-123-l",
+        "en": "Visit the permitted public area of Rabindra Kachharibari and discover its history or cultural importance.",
+        "bn": "রবীন্দ্র কাছারিবাড়ি-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-124-r",
+        "en": "See the waterside scenery around Jamuna Bridge (West End) from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে যমুনা সেতু (পশ্চিম প্রান্ত)-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-125-a",
+        "en": "Observe the distinctive architecture of Navaratna Temple from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে নবরত্ন মন্দির-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-sirajganj.webp"
+  },
+  "dist-joypurhat": {
+    "tasks": [
+      {
+        "id": "dest-csv-126-h",
+        "en": "Visit the permitted public area of Lakma Rajbari and discover its history or cultural importance.",
+        "bn": "লকমা রাজবাড়ি-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-127-a",
+        "en": "Observe the distinctive architecture of Gopinathpur Temple from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে গোপীনাথপুর মন্দির-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-127-p",
+        "en": "Respectfully discover the cultural or religious significance of Gopinathpur Temple, observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে গোপীনাথপুর মন্দির-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-joypurhat.webp"
+  },
+  "dist-rangpur": {
+    "tasks": [
+      {
+        "id": "dest-46-a",
+        "en": "Observe the distinctive architecture of Tajhat Palace from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে তাজহাট প্রাসাদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-202-h",
+        "en": "Learn the history of Begum Rokeya Memorial Centre, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে বেগম রোকেয়া স্মৃতিকেন্দ্র-এর ইতিহাস জানুন।"
+      },
+      {
+        "id": "dest-csv-203-p",
+        "en": "Respectfully discover the cultural or religious significance of Mithapukur Mosque, observing visitor rules.",
+        "bn": "দর্শনার্থীদের নিয়ম মেনে সম্মানের সঙ্গে মিঠাপুকুর মসজিদ-এর সাংস্কৃতিক বা ধর্মীয় গুরুত্ব সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-rangpur.webp"
+  },
+  "dist-dinajpur": {
+    "tasks": [
+      {
+        "id": "dest-45-a",
+        "en": "Observe the distinctive architecture of Kantajew Temple from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে কান্তজিউ মন্দির-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-206-n",
+        "en": "Enjoy and observe the landscape at Ramsagar National Park from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে রামসাগর জাতীয় উদ্যান-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-208-h",
+        "en": "Learn the history of Dinajpur Rajbari, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে দিনাজপুর রাজবাড়ি-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-dinajpur.webp"
+  },
+  "dist-panchagarh": {
+    "tasks": [
+      {
+        "id": "dest-47-t",
+        "en": "Observe the tea-growing landscape and learn how tea is produced at Tetulia Tea Gardens.",
+        "bn": "তেঁতুলিয়া চা বাগান-এর চা-বাগানের দৃশ্য দেখুন এবং চা উৎপাদন সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-215-q",
+        "en": "Learn about the archaeological remains and past inhabitants of Bhitargarh.",
+        "bn": "ভিতরগড়-এর প্রত্নতাত্ত্বিক নিদর্শন ও অতীত অধিবাসীদের সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-csv-214-h",
+        "en": "Learn the history of Banglabandha Zero Point, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে বাংলাবান্ধা জিরো পয়েন্ট-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-panchagarh.webp"
+  },
+  "dist-thakurgaon": {
+    "tasks": [
+      {
+        "id": "dest-csv-210-a",
+        "en": "Observe the distinctive architecture of Haripur Rajbari from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে হরিপুর রাজবাড়ি-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-211-n",
+        "en": "Enjoy and observe the landscape at Surjapuri Mango Tree from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে সূর্যপুরী আমগাছ-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-212-a",
+        "en": "Observe the distinctive architecture of Jamalpur Zamindar Bari Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে জামালপুর জমিদারবাড়ি মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-thakurgaon.webp"
+  },
+  "dist-nilphamari": {
+    "tasks": [
+      {
+        "id": "dest-csv-217-n",
+        "en": "Enjoy and observe the landscape at Nilsagar from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে নীলসাগর-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-218-a",
+        "en": "Observe the distinctive architecture of Chini Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে চিনি মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-219-q",
+        "en": "Learn about the archaeological remains and past inhabitants of Dharmapal Garh.",
+        "bn": "ধর্মপালের গড়-এর প্রত্নতাত্ত্বিক নিদর্শন ও অতীত অধিবাসীদের সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-nilphamari.webp"
+  },
+  "dist-lalmonirhat": {
+    "tasks": [
+      {
+        "id": "dest-csv-220-r",
+        "en": "See the waterside scenery around Teesta Barrage from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে তিস্তা ব্যারেজ-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-222-a",
+        "en": "Observe the distinctive architecture of Tushbhandar Zamindar Bari from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে তুষভান্ডার জমিদারবাড়ি-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-221-h",
+        "en": "Learn the history of Tin Bigha Corridor, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে তিনবিঘা করিডোর-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-lalmonirhat.webp"
+  },
+  "dist-kurigram": {
+    "tasks": [
+      {
+        "id": "dest-csv-223-r",
+        "en": "See the waterside scenery around Chilmari Port from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে চিলমারী বন্দর-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-224-v",
+        "en": "Visit Dharla Bridge and identify a distinctive feature from a permitted public area.",
+        "bn": "ধরলা সেতু ঘুরে অনুমোদিত জনসাধারণের স্থান থেকে একটি বিশেষ বৈশিষ্ট্য খুঁজে দেখুন।"
+      },
+      {
+        "id": "dest-csv-225-h",
+        "en": "Learn the history of Naodanga Zamindar Bari, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে নাওডাঙ্গা জমিদারবাড়ি-এর ইতিহাস জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-kurigram.webp"
+  },
+  "dist-gaibandha": {
+    "tasks": [
+      {
+        "id": "dest-csv-226-r",
+        "en": "See the waterside scenery around Balashi Ghat from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে বালাসী ঘাট-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-227-h",
+        "en": "Learn the history of Bardhankuthi, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে বর্ধনকুঠি-এর ইতিহাস জানুন।"
+      },
+      {
+        "id": "dest-csv-228-q",
+        "en": "Learn about the archaeological remains and past inhabitants of Virat Raja's Palace Mound.",
+        "bn": "বিরাট রাজার ঢিবি-এর প্রত্নতাত্ত্বিক নিদর্শন ও অতীত অধিবাসীদের সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-gaibandha.webp"
+  },
+  "dist-mymensingh": {
+    "tasks": [
+      {
+        "id": "dest-csv-230-m",
+        "en": "Visit the permitted public area of Zainul Abedin Art Gallery and discover its history or cultural importance.",
+        "bn": "জয়নুল আবেদিন সংগ্রহশালা-এর অনুমোদিত জনসাধারণের স্থান ঘুরে এর ইতিহাস বা সাংস্কৃতিক গুরুত্ব সম্পর্কে জানুন।"
+      },
+      {
+        "id": "dest-53-a",
+        "en": "Observe the distinctive architecture of Shashi Lodge from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে শশী লজ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      },
+      {
+        "id": "dest-csv-231-r",
+        "en": "See the waterside scenery around Old Brahmaputra Riverside Park from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে পুরাতন ব্রহ্মপুত্র নদীতীর উদ্যান-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-mymensingh.webp"
+  },
+  "dist-netrokona": {
+    "tasks": [
+      {
+        "id": "dest-13-n",
+        "en": "Enjoy and observe the landscape at Birishiri Ceramic Hills from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে বিরিশিরি চীনামাটির পাহাড়-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-235-r",
+        "en": "See the waterside scenery around Someshwari River from a safe public viewpoint.",
+        "bn": "নিরাপদ জনসাধারণের স্থান থেকে সোমেশ্বরী নদী-এর জলাভূমি বা নদীর দৃশ্য দেখুন।"
+      },
+      {
+        "id": "dest-csv-236-a",
+        "en": "Observe the distinctive architecture of Ranikhong Church from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে রানীখং গির্জা-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-netrokona.webp"
+  },
+  "dist-sherpur": {
+    "tasks": [
+      {
+        "id": "dest-54-n",
+        "en": "Enjoy and observe the landscape at Gajni Recreation Centre from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে গজনী অবকাশ কেন্দ্র-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-240-w",
+        "en": "Explore the nature at Madhutila Eco Park from a permitted area without disturbing animals.",
+        "bn": "প্রাণীদের বিরক্ত না করে মধুটিলা ইকোপার্ক-এর অনুমোদিত স্থান থেকে প্রকৃতি দেখুন।"
+      },
+      {
+        "id": "dest-csv-242-a",
+        "en": "Observe the distinctive architecture of Ghagra Lashkar Bari Mosque from an allowed area.",
+        "bn": "অনুমোদিত স্থান থেকে ঘাঘড়া লস্করবাড়ি মসজিদ-এর বিশেষ স্থাপত্যশৈলী দেখুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-sherpur.webp"
+  },
+  "dist-jamalpur": {
+    "tasks": [
+      {
+        "id": "dest-csv-237-n",
+        "en": "Enjoy and observe the landscape at Lauchapra Picnic Spot from a safe accessible spot.",
+        "bn": "নিরাপদ ও প্রবেশযোগ্য স্থান থেকে লাউচাপড়া পিকনিক স্পট-এর প্রাকৃতিক দৃশ্য উপভোগ করুন।"
+      },
+      {
+        "id": "dest-csv-238-h",
+        "en": "Learn the history of Gandhi Ashram, using signs, a guide or a reliable source.",
+        "bn": "ফলক, গাইড বা নির্ভরযোগ্য উৎস থেকে গান্ধী আশ্রম-এর ইতিহাস জানুন।"
+      },
+      {
+        "id": "dest-csv-238-c",
+        "en": "Learn one local cultural tradition associated with Gandhi Ashram.",
+        "bn": "গান্ধী আশ্রম-এর সঙ্গে জড়িত একটি স্থানীয় সাংস্কৃতিক ঐতিহ্য সম্পর্কে জানুন।"
+      }
+    ],
+    "stickerUrl": "/public/images/district-stickers/dist-jamalpur.webp"
+  }
+}

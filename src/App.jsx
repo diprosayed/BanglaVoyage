@@ -86,24 +86,25 @@ export default function App() {
     const handleBack = () => {
         navigation.back();
     };
-    const handleToggleVisitedDistrict = async (districtId) => {
-        if (!user) {
-            notify('Sign in on My Journey to track visited districts.');
-            return;
-        }
-        try {
-            const res = await fetch(`/api/user/visited-districts/${districtId}`, { method: 'POST' });
-            if (!res.ok)
-                throw new Error('Failed to update visits');
-            const data = await res.json();
-            setUser(prev => prev && prev.id === user.id ? {
-                ...prev, visitedDistrictIds: data.visitedDistrictIds, passportStamps: data.passportStamps
-            } : prev);
-            notify('Updated visited districts!');
-        }
-        catch {
-            notify('Unable to update visited districts. Please try again.');
-        }
+    const updateDistrictJourney = async (url, options) => {
+        if (!user) throw new Error('Sign in to complete district quests.');
+        const res = await fetch(url, options);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Unable to update district quest.');
+        setUser(prev => prev && prev.id === user.id ? {
+            ...prev, visitedDistrictIds: data.visitedDistrictIds, passportStamps: data.passportStamps,
+            districtQuestProgress: data.districtQuestProgress
+        } : prev);
+        return data;
+    };
+    const handleDistrictTask = (districtId, taskId, checked) =>
+        updateDistrictJourney(`/api/user/district-quests/${encodeURIComponent(districtId)}`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ taskId, checked })
+        });
+    const handleCompleteDistrict = async districtId => {
+        const result = await updateDistrictJourney(`/api/user/visited-districts/${encodeURIComponent(districtId)}`, { method: 'POST' });
+        if (result.newlyEarned) notify(lang === 'bn' ? 'জেলার স্টিকার সংগ্রহ হয়েছে!' : 'District sticker collected!');
     };
     const handleToggleSaveDestination = async (destinationId) => {
         if (!user) {
@@ -154,16 +155,16 @@ export default function App() {
         </div>)}
         {page === 'home' && (<HomePage lang={lang} destinations={destinations} foods={foods} onNavigate={handleNavigate} onQuickSearch={handleQuickSearch}/>)}
         {page === 'explore' && (<ExplorePage key={exploreQuery} lang={lang} divisions={divisions} districts={districts} destinations={destinations} initialQuery={exploreQuery} onNavigate={handleNavigate}/>)}
-        {page === 'district' && (<DistrictDetailPage districtId={paramId} lang={lang} user={user} onToggleVisited={handleToggleVisitedDistrict} onNavigate={handleNavigate}/>)}
+        {page === 'district' && (<DistrictDetailPage districtId={paramId} lang={lang} user={user} onUpdateTask={handleDistrictTask} onCompleteQuest={handleCompleteDistrict} onNavigate={handleNavigate}/>)}
         {page === 'destination' && (<DestinationDetailPage destinationId={paramId} lang={lang} user={user} onToggleSave={handleToggleSaveDestination} onNavigate={handleNavigate}/>)}
         {page === 'planner' && (<TripPlannerPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onTripSaved={loadAllData} onNotify={notify}/>)}
-        {page === 'maps' && (<MapsPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onToggleVisitedDistrict={handleToggleVisitedDistrict} onNavigate={handleNavigate}/>)}
+        {page === 'maps' && (<MapsPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onNavigate={handleNavigate}/>)}
         {page === 'food' && (<FoodPage lang={lang} foods={foods} districts={districts} divisions={divisions} user={user} onToggleSaveFood={handleToggleSaveFood}/>)}
         {page === 'profile' && (<ProfilePage lang={lang} user={user} districts={districts} destinations={destinations} foods={foods} onAuthSuccess={(u) => {
                 setUser(u);
                 notify(`Welcome, ${u.name}!`);
                 if (u.role === 'ADMIN') handleNavigate('admin');
-            }} divisions={divisions} onToggleVisitedDistrict={handleToggleVisitedDistrict} onLogout={handleLogout} onNavigate={handleNavigate}/>)}
+            }} divisions={divisions} onLogout={handleLogout} onNavigate={handleNavigate}/>)}
         {page === 'admin' && (loadingSession ? <div className="page-shell py-12 text-sm text-slate-500">Loading session…</div> : <React.Suspense fallback={<div className="page-shell py-12 text-sm text-slate-500">Loading admin dashboard…</div>}><AdminPage user={user} districts={districts} onRefreshData={loadAllData}/></React.Suspense>)}
       </main>
 

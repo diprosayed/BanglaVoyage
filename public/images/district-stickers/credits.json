@@ -1,0 +1,386 @@
+[
+  {
+    "districtId": "dist-dhaka",
+    "stickerUrl": "/public/images/district-stickers/dist-dhaka.webp",
+    "sourceImageUrl": "/public/images/places/dest-39.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-dhaka"
+  },
+  {
+    "districtId": "dist-gazipur",
+    "stickerUrl": "/public/images/district-stickers/dist-gazipur.webp",
+    "sourceImageUrl": "/public/images/places/dest-40.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-gazipur"
+  },
+  {
+    "districtId": "dist-narayanganj",
+    "stickerUrl": "/public/images/district-stickers/dist-narayanganj.webp",
+    "sourceImageUrl": "/public/images/places/dest-37.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-narayanganj"
+  },
+  {
+    "districtId": "dist-tangail",
+    "stickerUrl": "/public/images/district-stickers/dist-tangail.webp",
+    "sourceImageUrl": "/public/images/places/dest-42.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-tangail"
+  },
+  {
+    "districtId": "dist-kishoreganj",
+    "stickerUrl": "/public/images/district-stickers/dist-kishoreganj.webp",
+    "sourceImageUrl": "/public/images/places/dest-41.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-kishoreganj"
+  },
+  {
+    "districtId": "dist-manikganj",
+    "stickerUrl": "/public/images/district-stickers/dist-manikganj.webp",
+    "sourceImageUrl": "/public/images/places/dest-43.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-manikganj"
+  },
+  {
+    "districtId": "dist-munshiganj",
+    "stickerUrl": "/public/images/district-stickers/dist-munshiganj.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-21.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-munshiganj"
+  },
+  {
+    "districtId": "dist-narsingdi",
+    "stickerUrl": "/public/images/district-stickers/dist-narsingdi.webp",
+    "sourceImageUrl": "/public/images/admin-import/dest-csv-17.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-narsingdi"
+  },
+  {
+    "districtId": "dist-faridpur",
+    "stickerUrl": "/public/images/district-stickers/dist-faridpur.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-26.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-faridpur"
+  },
+  {
+    "districtId": "dist-gopalganj",
+    "stickerUrl": "/public/images/district-stickers/dist-gopalganj.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-28.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-gopalganj"
+  },
+  {
+    "districtId": "dist-madaripur",
+    "stickerUrl": "/public/images/district-stickers/dist-madaripur.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-31.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-madaripur"
+  },
+  {
+    "districtId": "dist-rajbari",
+    "stickerUrl": "/public/images/district-stickers/dist-rajbari.webp",
+    "sourceImageUrl": "/public/images/admin-import/dest-csv-34.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-rajbari"
+  },
+  {
+    "districtId": "dist-shariatpur",
+    "stickerUrl": "/public/images/district-stickers/dist-shariatpur.webp",
+    "sourceImageUrl": "/public/images/admin-import/dest-csv-35.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-shariatpur"
+  },
+  {
+    "districtId": "dist-chattogram",
+    "stickerUrl": "/public/images/district-stickers/dist-chattogram.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-51.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-chattogram"
+  },
+  {
+    "districtId": "dist-cox-s-bazar",
+    "stickerUrl": "/public/images/district-stickers/dist-cox-s-bazar.webp",
+    "sourceImageUrl": "/public/images/places/dest-1.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-cox-s-bazar"
+  },
+  {
+    "districtId": "dist-rangamati",
+    "stickerUrl": "/public/images/district-stickers/dist-rangamati.webp",
+    "sourceImageUrl": "/public/images/places/dest-2.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-rangamati"
+  },
+  {
+    "districtId": "dist-bandarban",
+    "stickerUrl": "/public/images/district-stickers/dist-bandarban.webp",
+    "sourceImageUrl": "/public/images/places/dest-23-chosen.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-bandarban"
+  },
+  {
+    "districtId": "dist-khagrachhari",
+    "stickerUrl": "/public/images/district-stickers/dist-khagrachhari.webp",
+    "sourceImageUrl": "/public/images/places/dest-29.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-khagrachhari"
+  },
+  {
+    "districtId": "dist-cumilla",
+    "stickerUrl": "/public/images/district-stickers/dist-cumilla.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-81.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-cumilla"
+  },
+  {
+    "districtId": "dist-feni",
+    "stickerUrl": "/public/images/district-stickers/dist-feni.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-85.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-feni"
+  },
+  {
+    "districtId": "dist-noakhali",
+    "stickerUrl": "/public/images/district-stickers/dist-noakhali.webp",
+    "sourceImageUrl": "/public/images/places/dest-14.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-noakhali"
+  },
+  {
+    "districtId": "dist-lakshmipur",
+    "stickerUrl": "/public/images/district-stickers/dist-lakshmipur.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-93.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-lakshmipur"
+  },
+  {
+    "districtId": "dist-chandpur",
+    "stickerUrl": "/public/images/district-stickers/dist-chandpur.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-96.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-chandpur"
+  },
+  {
+    "districtId": "dist-brahmanbaria",
+    "stickerUrl": "/public/images/district-stickers/dist-brahmanbaria.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-100-verified.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-brahmanbaria"
+  },
+  {
+    "districtId": "dist-sylhet",
+    "stickerUrl": "/public/images/district-stickers/dist-sylhet.webp",
+    "sourceImageUrl": "/public/images/places/dest-4.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-sylhet"
+  },
+  {
+    "districtId": "dist-moulvibazar",
+    "stickerUrl": "/public/images/district-stickers/dist-moulvibazar.webp",
+    "sourceImageUrl": "/public/images/places/dest-7.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-moulvibazar"
+  },
+  {
+    "districtId": "dist-sunamganj",
+    "stickerUrl": "/public/images/district-stickers/dist-sunamganj.webp",
+    "sourceImageUrl": "/public/images/places/dest-6.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-sunamganj"
+  },
+  {
+    "districtId": "dist-habiganj",
+    "stickerUrl": "/public/images/district-stickers/dist-habiganj.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-192.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-habiganj"
+  },
+  {
+    "districtId": "dist-barishal",
+    "stickerUrl": "/public/images/district-stickers/dist-barishal.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-158.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-barishal"
+  },
+  {
+    "districtId": "dist-patuakhali",
+    "stickerUrl": "/public/images/district-stickers/dist-patuakhali.webp",
+    "sourceImageUrl": "/public/images/places/dest-12.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-patuakhali"
+  },
+  {
+    "districtId": "dist-bhola",
+    "stickerUrl": "/public/images/district-stickers/dist-bhola.webp",
+    "sourceImageUrl": "/public/images/places/dest-52.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-bhola"
+  },
+  {
+    "districtId": "dist-pirojpur",
+    "stickerUrl": "/public/images/district-stickers/dist-pirojpur.webp",
+    "sourceImageUrl": "/public/images/admin-import/dest-csv-169.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-pirojpur"
+  },
+  {
+    "districtId": "dist-jhalokati",
+    "stickerUrl": "/public/images/district-stickers/dist-jhalokati.webp",
+    "sourceImageUrl": "/public/images/places/dest-15.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-jhalokati"
+  },
+  {
+    "districtId": "dist-barguna",
+    "stickerUrl": "/public/images/district-stickers/dist-barguna.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-174-verified.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-barguna"
+  },
+  {
+    "districtId": "dist-khulna",
+    "stickerUrl": "/public/images/district-stickers/dist-khulna.webp",
+    "sourceImageUrl": "/public/images/places/dest-3.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-khulna"
+  },
+  {
+    "districtId": "dist-bagerhat",
+    "stickerUrl": "/public/images/district-stickers/dist-bagerhat.webp",
+    "sourceImageUrl": "/public/images/places/dest-10.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-bagerhat"
+  },
+  {
+    "districtId": "dist-satkhira",
+    "stickerUrl": "/public/images/district-stickers/dist-satkhira.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-137.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-satkhira"
+  },
+  {
+    "districtId": "dist-jashore",
+    "stickerUrl": "/public/images/district-stickers/dist-jashore.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-139-chosen.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-jashore"
+  },
+  {
+    "districtId": "dist-kushtia",
+    "stickerUrl": "/public/images/district-stickers/dist-kushtia.webp",
+    "sourceImageUrl": "/public/images/places/dest-51.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-kushtia"
+  },
+  {
+    "districtId": "dist-jhenaidah",
+    "stickerUrl": "/public/images/district-stickers/dist-jhenaidah.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-143.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-jhenaidah"
+  },
+  {
+    "districtId": "dist-magura",
+    "stickerUrl": "/public/images/district-stickers/dist-magura.webp",
+    "sourceImageUrl": "/public/images/places/dist-magura.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-magura"
+  },
+  {
+    "districtId": "dist-narail",
+    "stickerUrl": "/public/images/district-stickers/dist-narail.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-149-last.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-narail"
+  },
+  {
+    "districtId": "dist-chuadanga",
+    "stickerUrl": "/public/images/district-stickers/dist-chuadanga.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-153-verified.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-chuadanga"
+  },
+  {
+    "districtId": "dist-meherpur",
+    "stickerUrl": "/public/images/district-stickers/dist-meherpur.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-155.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-meherpur"
+  },
+  {
+    "districtId": "dist-rajshahi",
+    "stickerUrl": "/public/images/district-stickers/dist-rajshahi.webp",
+    "sourceImageUrl": "/public/images/places/dest-48.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-rajshahi"
+  },
+  {
+    "districtId": "dist-bogura",
+    "stickerUrl": "/public/images/district-stickers/dist-bogura.webp",
+    "sourceImageUrl": "/public/images/places/dest-44.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-bogura"
+  },
+  {
+    "districtId": "dist-naogaon",
+    "stickerUrl": "/public/images/district-stickers/dist-naogaon.webp",
+    "sourceImageUrl": "/public/images/places/dest-11.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-naogaon"
+  },
+  {
+    "districtId": "dist-natore",
+    "stickerUrl": "/public/images/district-stickers/dist-natore.webp",
+    "sourceImageUrl": "/public/images/places/dest-49.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-natore"
+  },
+  {
+    "districtId": "dist-chapainawabganj",
+    "stickerUrl": "/public/images/district-stickers/dist-chapainawabganj.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-116.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-chapainawabganj"
+  },
+  {
+    "districtId": "dist-pabna",
+    "stickerUrl": "/public/images/district-stickers/dist-pabna.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-120.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-pabna"
+  },
+  {
+    "districtId": "dist-sirajganj",
+    "stickerUrl": "/public/images/district-stickers/dist-sirajganj.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-123.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-sirajganj"
+  },
+  {
+    "districtId": "dist-joypurhat",
+    "stickerUrl": "/public/images/district-stickers/dist-joypurhat.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-127.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-joypurhat"
+  },
+  {
+    "districtId": "dist-rangpur",
+    "stickerUrl": "/public/images/district-stickers/dist-rangpur.webp",
+    "sourceImageUrl": "/public/images/places/dest-46.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-rangpur"
+  },
+  {
+    "districtId": "dist-dinajpur",
+    "stickerUrl": "/public/images/district-stickers/dist-dinajpur.webp",
+    "sourceImageUrl": "/public/images/places/dest-45.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-dinajpur"
+  },
+  {
+    "districtId": "dist-panchagarh",
+    "stickerUrl": "/public/images/district-stickers/dist-panchagarh.webp",
+    "sourceImageUrl": "/public/images/places/dest-47.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-panchagarh"
+  },
+  {
+    "districtId": "dist-thakurgaon",
+    "stickerUrl": "/public/images/district-stickers/dist-thakurgaon.webp",
+    "sourceImageUrl": "/public/images/places/dist-thakurgaon.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-thakurgaon"
+  },
+  {
+    "districtId": "dist-nilphamari",
+    "stickerUrl": "/public/images/district-stickers/dist-nilphamari.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-218.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-nilphamari"
+  },
+  {
+    "districtId": "dist-lalmonirhat",
+    "stickerUrl": "/public/images/district-stickers/dist-lalmonirhat.webp",
+    "sourceImageUrl": "/public/images/places/dist-lalmonirhat.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-lalmonirhat"
+  },
+  {
+    "districtId": "dist-kurigram",
+    "stickerUrl": "/public/images/district-stickers/dist-kurigram.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-223-verified.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-kurigram"
+  },
+  {
+    "districtId": "dist-gaibandha",
+    "stickerUrl": "/public/images/district-stickers/dist-gaibandha.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-226.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-gaibandha"
+  },
+  {
+    "districtId": "dist-mymensingh",
+    "stickerUrl": "/public/images/district-stickers/dist-mymensingh.webp",
+    "sourceImageUrl": "/public/images/places/dest-53.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-mymensingh"
+  },
+  {
+    "districtId": "dist-netrokona",
+    "stickerUrl": "/public/images/district-stickers/dist-netrokona.webp",
+    "sourceImageUrl": "/public/images/places/dest-13-ceramic.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-netrokona"
+  },
+  {
+    "districtId": "dist-sherpur",
+    "stickerUrl": "/public/images/district-stickers/dist-sherpur.webp",
+    "sourceImageUrl": "/public/images/places/dest-csv-240.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-sherpur"
+  },
+  {
+    "districtId": "dist-jamalpur",
+    "stickerUrl": "/public/images/district-stickers/dist-jamalpur.webp",
+    "sourceImageUrl": "/public/images/admin-import/dest-csv-237.webp",
+    "credit": "Adapted from the existing district cover. See /public/photo-credits.html#dist-jamalpur"
+  }
+]
