@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Compass, Map, Train, Utensils, User as UserIcon, X, Shield } from 'lucide-react';
+import { Search, Compass, Map, Train, Utensils, User as UserIcon, X, Shield, LogOut } from 'lucide-react';
 import { translations } from '../i18n/translations.js';
-export const Navbar = ({ currentPage, onNavigate, lang, onToggleLang, user, }) => {
+import { accountPage } from '../utils/navigationHistory.js';
+export const Navbar = ({ currentPage, onNavigate, lang, onToggleLang, user, onLogout, }) => {
     const t = translations[lang];
+    const isAdmin = user?.role === 'ADMIN';
+    const accountRoute = accountPage(user?.role);
     const [searchOpen, setSearchOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [searchResults, setSearchResults] = useState(null);
@@ -58,8 +61,8 @@ export const Navbar = ({ currentPage, onNavigate, lang, onToggleLang, user, }) =
               {lang === 'en' ? 'বাংলা | EN' : 'EN | বাংলা'}
             </button>
 
-            <button type="button" onClick={() => onNavigate('profile')} className="px-2.5 sm:px-4 py-2 text-xs font-semibold text-white bg-[#006A4E] rounded-lg hover:bg-[#00553E] transition-colors whitespace-nowrap shrink-0 cursor-pointer">
-              {user ? user.name.split(' ')[0] : t.login}
+            <button type="button" onClick={() => onNavigate(accountRoute)} className="px-2.5 sm:px-4 py-2 text-xs font-semibold text-white bg-[#006A4E] rounded-lg hover:bg-[#00553E] transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+              {isAdmin ? (lang === 'bn' ? 'অ্যাডমিন' : 'Admin') : user ? user.name.split(' ')[0] : t.login}
             </button>
           </div>
         </div>
@@ -72,7 +75,13 @@ export const Navbar = ({ currentPage, onNavigate, lang, onToggleLang, user, }) =
               <Shield className="w-4 h-4"/>
               <span>{lang === 'bn' ? 'অ্যাডমিন ড্যাশবোর্ড' : 'Admin Dashboard'}</span>
             </button>
-            <span className="hidden sm:inline font-medium">{lang === 'bn' ? 'অ্যাডমিন হিসেবে লগইন করেছেন' : 'Signed in as administrator'}</span>
+            <div className="flex items-center gap-3">
+              <span className="hidden sm:inline font-medium">{lang === 'bn' ? 'অ্যাডমিন হিসেবে লগইন করেছেন' : 'Signed in as administrator'}</span>
+              <button type="button" onClick={onLogout} className="flex items-center gap-1.5 px-3 py-2 border border-emerald-200 rounded-lg bg-white font-semibold whitespace-nowrap hover:border-[#006A4E]">
+                <LogOut className="w-4 h-4" aria-hidden="true"/>
+                {lang === 'bn' ? 'সাইন আউট' : 'Sign out'}
+              </button>
+            </div>
           </div>
         </div>)}
 
@@ -94,9 +103,9 @@ export const Navbar = ({ currentPage, onNavigate, lang, onToggleLang, user, }) =
           <Utensils className="w-4 h-4 mb-0.5"/>
           <span>{t.navFood}</span>
         </button>
-        <button type="button" onClick={() => onNavigate('profile')} className={`flex flex-col items-center justify-center text-[11px] font-medium ${currentPage === 'profile' ? 'text-[#006A4E]' : 'text-slate-500'}`}>
-          <UserIcon className="w-4 h-4 mb-0.5"/>
-          <span>{t.navProfile}</span>
+        <button type="button" onClick={() => onNavigate(accountRoute)} className={`flex flex-col items-center justify-center text-[11px] font-medium ${currentPage === accountRoute ? 'text-[#006A4E]' : 'text-slate-500'}`}>
+          {isAdmin ? <Shield className="w-4 h-4 mb-0.5"/> : <UserIcon className="w-4 h-4 mb-0.5"/>}
+          <span>{isAdmin ? (lang === 'bn' ? 'অ্যাডমিন' : 'Admin') : t.navProfile}</span>
         </button>
       </nav>
 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { translations } from './i18n/translations.js';
-import { createBrowserNavigation } from './utils/navigationHistory.js';
+import { createBrowserNavigation, routeForRole } from './utils/navigationHistory.js';
 import { Navbar } from './components/Navbar.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { ExplorePage } from './pages/ExplorePage.jsx';
@@ -71,12 +71,18 @@ export default function App() {
             window.scrollTo({ top: 0, behavior: 'auto' });
         });
     }, [navigation]);
+    const allowedPage = routeForRole(page, user?.role);
+    useEffect(() => {
+        // Redirect direct links and Back/Forward navigation without adding a history entry.
+        if (!loadingSession && allowedPage !== page)
+            setRoute(navigation.replace(allowedPage));
+    }, [allowedPage, page, loadingSession, navigation]);
     const handleToggleLang = (next) => {
         setLang(next);
         localStorage.setItem('bv_lang', next);
     };
     const handleNavigate = (nextPage, param) => {
-        setRoute(navigation.navigate(nextPage, param));
+        setRoute(navigation.navigate(routeForRole(nextPage, user?.role), param));
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     const handleQuickSearch = (q) => {
@@ -131,12 +137,18 @@ export default function App() {
         }
     };
     const handleLogout = async () => {
-        await fetch('/api/auth/logout', { method: 'POST' });
-        setUser(null);
-        notify('Signed out');
+        try {
+            const result = await fetch('/api/auth/logout', { method: 'POST' });
+            if (!result.ok) throw Error('Sign-out failed');
+            setUser(null);
+            if (navigation.snapshot().page === 'admin') setRoute(navigation.replace('profile'));
+            notify('Signed out');
+        } catch {
+            notify('Unable to sign out. Please try again.');
+        }
     };
     return (<div className="min-h-screen flex flex-col bg-[#FAFBF9] text-[#111827]">
-      <Navbar currentPage={page} onNavigate={handleNavigate} lang={lang} onToggleLang={handleToggleLang} user={user}/>
+      <Navbar currentPage={allowedPage} onNavigate={handleNavigate} lang={lang} onToggleLang={handleToggleLang} user={user} onLogout={handleLogout}/>
 
       <main className="flex-1">
         {page !== 'home' && canGoBack && (
@@ -160,12 +172,13 @@ export default function App() {
         {page === 'planner' && (<TripPlannerPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onTripSaved={loadAllData} onNotify={notify}/>)}
         {page === 'maps' && (<MapsPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onNavigate={handleNavigate}/>)}
         {page === 'food' && (<FoodPage lang={lang} foods={foods} districts={districts} divisions={divisions} user={user} onToggleSaveFood={handleToggleSaveFood}/>)}
-        {page === 'profile' && (<ProfilePage lang={lang} user={user} districts={districts} destinations={destinations} foods={foods} onAuthSuccess={(u) => {
+        {page === 'profile' && loadingSession && <div className="page-shell py-12 text-sm text-slate-500">Loading session…</div>}
+        {page === 'profile' && !loadingSession && allowedPage === 'profile' && (<ProfilePage lang={lang} user={user} districts={districts} destinations={destinations} foods={foods} onAuthSuccess={(u) => {
                 setUser(u);
                 notify(`Welcome, ${u.name}!`);
-                if (u.role === 'ADMIN') handleNavigate('admin');
+                if (u.role === 'ADMIN') setRoute(navigation.replace('admin'));
             }} divisions={divisions} onLogout={handleLogout} onNavigate={handleNavigate}/>)}
-        {page === 'admin' && (loadingSession ? <div className="page-shell py-12 text-sm text-slate-500">Loading session…</div> : <React.Suspense fallback={<div className="page-shell py-12 text-sm text-slate-500">Loading admin dashboard…</div>}><AdminPage user={user} districts={districts} onRefreshData={loadAllData}/></React.Suspense>)}
+        {allowedPage === 'admin' && (loadingSession ? <div className="page-shell py-12 text-sm text-slate-500">Loading session…</div> : <React.Suspense fallback={<div className="page-shell py-12 text-sm text-slate-500">Loading admin dashboard…</div>}><AdminPage user={user} districts={districts} onRefreshData={loadAllData}/></React.Suspense>)}
       </main>
 
       {/* Quiet Footer */}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createBrowserNavigation, routeFromLocation, routeToUrl } from './navigationHistory.js';
+import { createBrowserNavigation, routeFromLocation, routeToUrl, accountPage, routeForRole } from './navigationHistory.js';
 
 // Simulate the browser history API, including the popstate event and forward entries.
 function fakeBrowser(path = '/') {
@@ -139,4 +139,42 @@ test('Trailing slashes work and unknown or malformed paths show not found', () =
     for (const path of ['/not-a-page', '/district', '/destination/%', '/destination/a%2Fb', '/admin/other']) {
         assert.equal(routeFromLocation(path).page, 'notFound');
     }
+});
+
+test('admin account navigation never opens the traveler profile; guests retain login', () => {
+    assert.equal(accountPage('ADMIN'), 'admin');
+    assert.equal(accountPage('USER'), 'profile');
+    assert.equal(accountPage(undefined), 'profile');
+    assert.equal(routeForRole('profile', 'ADMIN'), 'admin');
+    assert.equal(routeForRole('profile', 'USER'), 'profile');
+    assert.equal(routeForRole('profile', undefined), 'profile');
+    assert.equal(routeForRole('district', 'ADMIN'), 'district');
+});
+
+test('admin profile redirect replaces direct link without adding history or changing depth', () => {
+    const browser = fakeBrowser('/profile');
+    const navigation = createBrowserNavigation(browser);
+    const current = navigation.initialize();
+    const target = routeForRole(current.page, 'ADMIN');
+    assert.equal(navigation.replace(target).page, 'admin');
+    assert.equal(browser.location.pathname, '/admin');
+    assert.equal(browser.history.length, 1);
+    assert.equal(navigation.snapshot().canGoBack, false);
+});
+
+test('replace prevents Back from returning to a redirected profile', () => {
+    const browser = fakeBrowser('/');
+    const navigation = createBrowserNavigation(browser);
+    navigation.initialize();
+    navigation.navigate('profile');
+    navigation.replace(routeForRole('profile', 'ADMIN'));
+    assert.equal(browser.history.length, 2);
+    navigation.back();
+    assert.equal(navigation.snapshot().page, 'home');
+    browser.history.forward();
+    assert.equal(navigation.snapshot().page, 'admin');
+    // Signing out from the admin dashboard returns to the guest sign-in form.
+    navigation.replace(accountPage(undefined));
+    assert.equal(browser.location.pathname, '/profile');
+    assert.equal(browser.history.length, 2);
 });

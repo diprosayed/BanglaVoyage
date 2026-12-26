@@ -40,6 +40,15 @@ export function routeToUrl(page, paramId = '', exploreQuery = '') {
         : path;
 }
 
+// The traveler profile also hosts the sign-in form for signed-out visitors.
+export function accountPage(role) {
+    return role === 'ADMIN' ? 'admin' : 'profile';
+}
+
+export function routeForRole(page, role) {
+    return page === 'profile' ? accountPage(role) : page;
+}
+
 function entryDepth(state) {
     const depth = state?.[DEPTH_KEY];
     return Number.isSafeInteger(depth) && depth >= 0 ? depth : 0;
@@ -69,6 +78,12 @@ export function createBrowserNavigation(browser) {
             if (current.page !== 'notFound' &&
                 routeToUrl(current.page, current.paramId, current.exploreQuery) === url) return current;
             history.pushState({ [DEPTH_KEY]: entryDepth(history.state) + 1 }, '', url);
+            return snapshot();
+        },
+
+        replace(page, paramId, exploreQuery) {
+            const url = routeToUrl(page, paramId, exploreQuery);
+            history.replaceState({ ...history.state, [DEPTH_KEY]: entryDepth(history.state) }, '', url);
             return snapshot();
         },
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Award, Bookmark, MapPin, Trash2, LogOut, CheckCircle2, Compass, Map, Utensils, Luggage, Search, ChevronRight, Plus, Target, Check, Lock, Shield } from 'lucide-react';
+import { Award, Bookmark, MapPin, Trash2, LogOut, CheckCircle2, Compass, Map, Utensils, Luggage, Search, ChevronRight, Plus, Target, Check, Lock } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage.jsx';
 import { DistrictStickerBook } from '../components/DistrictStickerBook.jsx';
 import { calculateTravelStats } from '../utils/tripOptimizer.js';
@@ -155,13 +155,10 @@ export const ProfilePage = ({ lang, user, districts, divisions, destinations, fo
               <div className="uppercase text-[11px] tracking-widest font-bold text-emerald-200">My Bangladesh Journey</div>
               <h1 className="text-2xl sm:text-3xl font-extrabold break-words mt-1">{user.name}</h1>
               <p className="text-xs text-emerald-100/80 break-all mt-1">{user.email}</p>
-              <span className="text-[11px] inline-block mt-2 bg-white/10 px-2 py-1 rounded-md">{user.role === 'ADMIN' ? 'Administrator' : 'Traveler'}</span>
+              <span className="text-[11px] inline-block mt-2 bg-white/10 px-2 py-1 rounded-md">Traveler</span>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            {user.role === 'ADMIN' && <button type="button" onClick={() => onNavigate('admin')} className="px-3 py-2 bg-white text-[#006A4E] rounded-xl text-xs font-semibold flex items-center gap-2">
-              <Shield className="w-4 h-4"/> Admin Dashboard
-            </button>}
             <button type="button" onClick={onLogout} className="px-3 py-2 border border-white/25 rounded-xl text-xs font-semibold hover:bg-white/10 flex items-center gap-2">
               <LogOut className="w-4 h-4"/> Sign out
             </button>
