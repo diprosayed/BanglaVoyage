@@ -1,7 +1,7 @@
 // The URL is the source of truth. The browser History API owns the back/forward stack.
 const PAGE_PATHS = Object.freeze({
     home: '/', explore: '/explore', planner: '/planner', maps: '/maps',
-    food: '/food', profile: '/profile', admin: '/admin',
+    food: '/food', profile: '/profile', admin: '/admin', travelerDashboard: '/admin/traveler',
 });
 const PATH_PAGES = new Map(Object.entries(PAGE_PATHS).map(([page, path]) => [path, page]));
 const DEPTH_KEY = 'banglaVoyageNavigationDepth';
@@ -46,7 +46,10 @@ export function accountPage(role) {
 }
 
 export function routeForRole(page, role) {
-    return page === 'profile' ? accountPage(role) : page;
+    if (page === 'profile') return accountPage(role);
+    // Admins may deliberately switch views, without changing their authenticated role.
+    if (page === 'travelerDashboard' && role !== 'ADMIN') return 'profile';
+    return page;
 }
 
 function entryDepth(state) {

@@ -1,5 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { build } from 'esbuild';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { createBrowserNavigation, routeFromLocation, routeToUrl, accountPage, routeForRole } from './navigationHistory.js';
 
 // Simulate the browser history API, including the popstate event and forward entries.
@@ -141,7 +147,7 @@ test('Trailing slashes work and unknown or malformed paths show not found', () =
     }
 });
 
-test('admin account navigation never opens the traveler profile; guests retain login', () => {
+test('admin account navigation defaults to the admin dashboard; guests retain login', () => {
     assert.equal(accountPage('ADMIN'), 'admin');
     assert.equal(accountPage('USER'), 'profile');
     assert.equal(accountPage(undefined), 'profile');
@@ -177,4 +183,58 @@ test('replace prevents Back from returning to a redirected profile', () => {
     navigation.replace(accountPage(undefined));
     assert.equal(browser.location.pathname, '/profile');
     assert.equal(browser.history.length, 2);
+});
+
+test('explicit dashboard switch is available only for an administrator session', () => {
+    assert.equal(routeForRole('travelerDashboard', 'ADMIN'), 'travelerDashboard');
+    assert.equal(routeForRole('travelerDashboard', 'USER'), 'profile');
+    assert.equal(routeForRole('travelerDashboard', undefined), 'profile');
+    assert.equal(routeToUrl('travelerDashboard'), '/admin/traveler');
+    assert.equal(routeFromLocation('/admin/traveler').page, 'travelerDashboard');
+    assert.equal(accountPage('ADMIN'), 'admin');
+});
+
+test('dashboard switching supports refresh, Back, and Forward without changing the role', () => {
+    const role = 'ADMIN';
+    const browser = fakeBrowser('/admin');
+    const navigation = createBrowserNavigation(browser);
+    navigation.initialize();
+    navigation.navigate(routeForRole('travelerDashboard', role));
+    assert.equal(browser.location.pathname, '/admin/traveler');
+    assert.equal(createBrowserNavigation(browser).initialize().page, 'travelerDashboard');
+    navigation.back();
+    assert.equal(navigation.snapshot().page, 'admin');
+    browser.history.forward();
+    assert.equal(navigation.snapshot().page, 'travelerDashboard');
+    navigation.navigate(routeForRole('admin', role));
+    assert.equal(navigation.snapshot().page, 'admin');
+    assert.equal(routeForRole('travelerDashboard', undefined), 'profile');
+});
+
+test('dashboard switch buttons render only in the intended admin views', async () => {
+    const dir = mkdtempSync(path.join(process.cwd(), '.bv-dashboard-test-'));
+    try {
+        const outfile = path.join(dir, 'dashboard.mjs');
+        await build({
+            stdin: { contents: "export { AdminPage } from './src/pages/AdminPage.jsx'; export { ProfilePage } from './src/pages/ProfilePage.jsx';", resolveDir: process.cwd() },
+            bundle: true, platform: 'node', format: 'esm', packages: 'external', outfile,
+        });
+        const { AdminPage, ProfilePage } = await import(pathToFileURL(outfile).href);
+        const catalogue = JSON.parse(readFileSync('server/data/initial.json', 'utf8'));
+        const admin = { id: 'admin-fixture', name: 'Admin Traveler', email: 'admin@example.test', role: 'ADMIN',
+            visitedDistrictIds: [], savedDestinationIds: [], savedFoodIds: [], passportStamps: [], districtQuestProgress: {} };
+        const user = { ...admin, role: 'USER' };
+        const common = { lang: 'en', districts: catalogue.districts, divisions: catalogue.divisions, destinations: [], foods: [], onNavigate() {}, onLogout() {} };
+        const adminHtml = renderToStaticMarkup(React.createElement(AdminPage, { ...common, user: admin, onRefreshData() {}, onSwitchDashboard() {} }));
+        assert.ok(adminHtml.includes('Switch to Traveler Dashboard'));
+        const denied = renderToStaticMarkup(React.createElement(AdminPage, { ...common, user, onRefreshData() {}, onSwitchDashboard() {} }));
+        assert.ok(!denied.includes('Switch to Traveler Dashboard'));
+        const previewHtml = renderToStaticMarkup(React.createElement(ProfilePage, { ...common, user: admin, adminTravelerView: true }));
+        assert.ok(previewHtml.includes('Switch to Admin Dashboard'));
+        assert.ok(previewHtml.includes('Admin · Traveler view'));
+        const travelerHtml = renderToStaticMarkup(React.createElement(ProfilePage, { ...common, user, adminTravelerView: false }));
+        assert.ok(!travelerHtml.includes('Switch to Admin Dashboard'));
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
+    }
 });

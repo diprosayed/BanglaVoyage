@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   MapPin, Utensils, Users, Luggage, Plus, Search, Pencil,
-  Trash2, ChevronLeft, ChevronRight, RefreshCw, Upload, X, ShieldCheck, Image as ImageIcon,
+  Trash2, ChevronLeft, ChevronRight, RefreshCw, Upload, X, ShieldCheck, Image as ImageIcon, ArrowLeftRight,
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage.jsx';
 
@@ -163,7 +163,7 @@ function ContentEditor({ kind, record, districts, onClose, onSaved }) {
   </section>;
 }
 
-export function AdminPage({ user, districts, onRefreshData }) {
+export function AdminPage({ user, districts, onRefreshData, onSwitchDashboard, lang = 'en' }) {
   const [tab, setTab] = useState('destinations');
   const [data, setData] = useState({ overview: null, destinations: [], foods: [], users: [] });
   const [query, setQuery] = useState('');
@@ -253,7 +253,12 @@ export function AdminPage({ user, districts, onRefreshData }) {
         <h1 className="text-3xl font-extrabold text-slate-900 mt-1">Admin Dashboard</h1>
         <p className="text-sm text-slate-500 mt-1">Manage BanglaVoyage content and traveller accounts.</p>
       </div>
-      <button className={secondaryClass} onClick={load} disabled={loading || busy}><RefreshCw size={16} className={loading ? 'animate-spin' : ''}/> Refresh</button>
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" className={primaryClass} onClick={onSwitchDashboard} disabled={busy || Boolean(editor)} title={editor ? (lang === 'bn' ? 'আগে সম্পাদনা শেষ করুন' : 'Close the editor before switching') : undefined}>
+          <ArrowLeftRight size={16} aria-hidden="true"/> {lang === 'bn' ? 'ভ্রমণকারী ড্যাশবোর্ডে যান' : 'Switch to Traveler Dashboard'}
+        </button>
+        <button type="button" className={secondaryClass} onClick={load} disabled={loading || busy}><RefreshCw size={16} className={loading ? 'animate-spin' : ''}/> Refresh</button>
+      </div>
     </header>
     <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
       {stats.map(([label, count, Icon, note]) => <div key={label} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">

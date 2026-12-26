@@ -141,7 +141,7 @@ export default function App() {
             const result = await fetch('/api/auth/logout', { method: 'POST' });
             if (!result.ok) throw Error('Sign-out failed');
             setUser(null);
-            if (navigation.snapshot().page === 'admin') setRoute(navigation.replace('profile'));
+            if (['admin', 'travelerDashboard'].includes(navigation.snapshot().page)) setRoute(navigation.replace('profile'));
             notify('Signed out');
         } catch {
             notify('Unable to sign out. Please try again.');
@@ -172,13 +172,13 @@ export default function App() {
         {page === 'planner' && (<TripPlannerPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onTripSaved={loadAllData} onNotify={notify}/>)}
         {page === 'maps' && (<MapsPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onNavigate={handleNavigate}/>)}
         {page === 'food' && (<FoodPage lang={lang} foods={foods} districts={districts} divisions={divisions} user={user} onToggleSaveFood={handleToggleSaveFood}/>)}
-        {page === 'profile' && loadingSession && <div className="page-shell py-12 text-sm text-slate-500">Loading session…</div>}
-        {page === 'profile' && !loadingSession && allowedPage === 'profile' && (<ProfilePage lang={lang} user={user} districts={districts} destinations={destinations} foods={foods} onAuthSuccess={(u) => {
+        {['profile', 'travelerDashboard'].includes(page) && loadingSession && <div className="page-shell py-12 text-sm text-slate-500">Loading session…</div>}
+        {!loadingSession && (allowedPage === 'profile' || allowedPage === 'travelerDashboard') && (<ProfilePage adminTravelerView={allowedPage === 'travelerDashboard'} lang={lang} user={user} districts={districts} destinations={destinations} foods={foods} onAuthSuccess={(u) => {
                 setUser(u);
                 notify(`Welcome, ${u.name}!`);
                 if (u.role === 'ADMIN') setRoute(navigation.replace('admin'));
             }} divisions={divisions} onLogout={handleLogout} onNavigate={handleNavigate}/>)}
-        {allowedPage === 'admin' && (loadingSession ? <div className="page-shell py-12 text-sm text-slate-500">Loading session…</div> : <React.Suspense fallback={<div className="page-shell py-12 text-sm text-slate-500">Loading admin dashboard…</div>}><AdminPage user={user} districts={districts} onRefreshData={loadAllData}/></React.Suspense>)}
+        {allowedPage === 'admin' && (loadingSession ? <div className="page-shell py-12 text-sm text-slate-500">Loading session…</div> : <React.Suspense fallback={<div className="page-shell py-12 text-sm text-slate-500">Loading admin dashboard…</div>}><AdminPage user={user} districts={districts} onRefreshData={loadAllData} onSwitchDashboard={() => handleNavigate('travelerDashboard')} lang={lang}/></React.Suspense>)}
       </main>
 
       {/* Quiet Footer */}

@@ -61,7 +61,7 @@ export function DistrictQuest({ district, lang, user, onUpdateTask, onComplete, 
                 </div>
                 <div className="font-bold text-sm">{earned ? tr('Sticker unlocked!', 'স্টিকার আনলক হয়েছে!') : tr('District sticker', 'জেলার স্টিকার')}</div>
                 <p className="text-xs text-slate-500 mt-1">{earned ? tr('Added to your travel sticker book.', 'আপনার স্টিকার বইয়ে যোগ হয়েছে।') : tr('Complete the quest to unlock it.', 'চ্যালেঞ্জ সম্পন্ন করে সংগ্রহ করুন।')}</p>
-                {earned && <button type="button" onClick={() => onNavigate('profile')} className="mt-3 text-xs font-semibold text-[#006A4E] underline">{tr('Open sticker book', 'স্টিকার বই খুলুন')}</button>}
+                {earned && <button type="button" onClick={() => onNavigate(user?.role === 'ADMIN' ? 'travelerDashboard' : 'profile')} className="mt-3 text-xs font-semibold text-[#006A4E] underline">{tr('Open sticker book', 'স্টিকার বই খুলুন')}</button>}
             </div>
         </div>
     </section>;
