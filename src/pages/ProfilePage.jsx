@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Award, Bookmark, MapPin, Trash2, LogOut, CheckCircle2, Compass, Map, Utensils, Luggage, Search, ChevronRight, Plus, Target, Check, Lock, ArrowLeftRight, BookOpen } from 'lucide-react';
+import { Award, Bookmark, MapPin, Trash2, LogOut, CheckCircle2, Compass, Map, Utensils, Luggage, ChevronRight, Plus, Target, Lock, ArrowLeftRight, BookOpen } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage.jsx';
 import { DistrictStickerBook } from '../components/DistrictStickerBook.jsx';
 import { TravelJournal } from '../components/TravelJournal.jsx';
+import { DistrictTracker } from '../components/DistrictTracker.jsx';
 import { calculateTravelStats } from '../utils/tripOptimizer.js';
 export const ProfilePage = ({ lang, user, districts, divisions, destinations, foods, onAuthSuccess, onLogout, onNavigate, adminTravelerView = false, }) => {
     const [authMode, setAuthMode] = useState('login');
@@ -121,13 +122,6 @@ export const ProfilePage = ({ lang, user, districts, divisions, destinations, fo
     const stats = calculateTravelStats(user.visitedDistrictIds, districts);
     const remaining = stats.totalCount - stats.visitedCount;
     const getName = (d) => lang === 'bn' ? d.nameBn : d.name;
-    const sortedDistricts = [...districts].sort((a, b) => a.name.localeCompare(b.name));
-    const filteredDistricts = sortedDistricts.filter(d => {
-        const q = districtQuery.trim().toLowerCase();
-        return (divisionFilter === 'all' || d.divisionId === divisionFilter)
-            && (visitFilter === 'all' || (visitFilter === 'visited' ? visited.has(d.id) : !visited.has(d.id)))
-            && (!q || d.name.toLowerCase().includes(q) || d.nameBn.includes(q));
-    });
     const milestones = [
         { goal: 1, label: 'First District', card: 'border-orange-200 bg-orange-50 text-orange-900', icon: 'bg-orange-200 text-orange-800' },
         { goal: 8, label: 'Explorer', card: 'border-slate-300 bg-slate-100 text-slate-800', icon: 'bg-slate-300 text-slate-800' },
@@ -222,23 +216,9 @@ export const ProfilePage = ({ lang, user, districts, divisions, destinations, fo
         </section>
       </div>
 
-      {/* District check-in controls */}
-      <section id="district-tracker" className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 scroll-mt-24">
-        <div className="flex flex-wrap justify-between gap-3 items-center">
-          <div><h2 className="text-lg font-bold flex gap-2 items-center"><MapPin className="size-5 text-[#006A4E]"/> District tracker</h2><p className="text-xs text-slate-500 mt-1">Open a district quest and complete its checklist to mark it visited.</p></div>
-          <button type="button" aria-expanded={showTracker} onClick={() => setShowTracker(v => !v)} className="px-3 py-2 rounded-xl border border-[#006A4E]/30 text-[#006A4E] font-semibold text-xs">{showTracker ? 'Hide tracker' : 'Manage districts'}</button>
-        </div>
-        {showTracker && <div className="mt-5 space-y-4">
-          <div className="flex flex-wrap gap-2">
-            <div className="relative flex-1 min-w-44"><Search className="absolute left-3 top-2.5 size-4 text-slate-400"/><input aria-label="Search districts" className="w-full rounded-xl border border-slate-200 pl-9 pr-3 py-2 text-sm" value={districtQuery} onChange={e => setDistrictQuery(e.target.value)} placeholder="Search districts..."/></div>
-            <select aria-label="Filter division" value={divisionFilter} onChange={e => setDivisionFilter(e.target.value)} className="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white"><option value="all">All divisions</option>{divisions.map(d => <option key={d.id} value={d.id}>{getName(d)}</option>)}</select>
-            <select aria-label="Filter visit status" value={visitFilter} onChange={e => setVisitFilter(e.target.value)} className="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white"><option value="all">All districts</option><option value="visited">Visited</option><option value="remaining">Not visited</option></select>
-          </div>
-          <p className="text-xs text-slate-500">{filteredDistricts.length} districts · select to open district quest</p>
-          {filteredDistricts.length === 0 && <p className="text-sm text-slate-500 py-3">No matching districts.</p>}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">{filteredDistricts.map(d => <button key={d.id} type="button" onClick={() => onNavigate('district', d.id)} className={`text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border disabled:opacity-70 ${visited.has(d.id) ? 'bg-emerald-50 border-emerald-300 text-[#006A4E]' : 'border-slate-200 text-slate-700 hover:border-emerald-500'}`}><span className="truncate">{getName(d)}</span>{visited.has(d.id) ? <Check className="size-4 shrink-0"/> : <Plus className="size-4 shrink-0 text-slate-400"/>}</button>)}</div>
-        </div>}
-      </section>
+      <DistrictTracker key={'tracker-' + user.id} districts={districts} divisions={divisions} visited={visited} lang={lang}
+          showTracker={showTracker} setShowTracker={setShowTracker} districtQuery={districtQuery} setDistrictQuery={setDistrictQuery}
+          divisionFilter={divisionFilter} setDivisionFilter={setDivisionFilter} visitFilter={visitFilter} setVisitFilter={setVisitFilter} onNavigate={onNavigate}/>
 
       <TravelJournal key={user.id} districts={districts} lang={lang}/>
 
