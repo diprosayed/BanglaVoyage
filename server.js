@@ -11,6 +11,7 @@ import { RequestValidationError } from './server/validation.js';
 import { registerAuthRoutes } from './server/routes/auth.js';
 import { registerCatalogueRoutes } from './server/routes/catalogue.js';
 import { registerJourneyRoutes } from './server/routes/journey.js';
+import { registerJournalRoutes } from './server/routes/journal.js';
 import { registerAdminRoutes } from './server/routes/admin.js';
 import { registerExportRoutes } from './server/routes/exports.js';
 
@@ -63,6 +64,7 @@ async function startServer() {
     registerAuthRoutes(app, { JWT_SECRET, requireAuth, writeHandler });
     registerCatalogueRoutes(app);
     registerJourneyRoutes(app, { requireAuth, writeHandler });
+    registerJournalRoutes(app, { requireAuth, writeHandler });
     registerAdminRoutes(app, { requireAdmin, writeHandler, uploadDir });
     registerExportRoutes(app);
 
@@ -91,7 +93,7 @@ async function startServer() {
         if (res.headersSent) return _next(err);
         if (err instanceof AdminValidationError || err instanceof RequestValidationError) return res.status(400).json({ error: err.message });
         if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Malformed JSON request.' });
-        if (err.status === 413) return res.status(413).json({ error: 'File or request is too large (image limit: 5 MB).' });
+        if (err.status === 413) return res.status(413).json({ error: 'File or request is too large.' });
         console.error('Request failed:', err.name, err.code || '');
         res.status(500).json({ error: 'Request failed; no database change was committed.' });
     });

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Award, Bookmark, MapPin, Trash2, LogOut, CheckCircle2, Compass, Map, Utensils, Luggage, Search, ChevronRight, Plus, Target, Check, Lock, ArrowLeftRight } from 'lucide-react';
+import { Award, Bookmark, MapPin, Trash2, LogOut, CheckCircle2, Compass, Map, Utensils, Luggage, Search, ChevronRight, Plus, Target, Check, Lock, ArrowLeftRight, BookOpen } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage.jsx';
 import { DistrictStickerBook } from '../components/DistrictStickerBook.jsx';
+import { TravelJournal } from '../components/TravelJournal.jsx';
 import { calculateTravelStats } from '../utils/tripOptimizer.js';
 export const ProfilePage = ({ lang, user, districts, divisions, destinations, foods, onAuthSuccess, onLogout, onNavigate, adminTravelerView = false, }) => {
     const [authMode, setAuthMode] = useState('login');
@@ -178,6 +179,7 @@ export const ProfilePage = ({ lang, user, districts, divisions, destinations, fo
           </div>
           <div className="flex flex-wrap md:flex-col gap-2">
             <button type="button" onClick={() => { setShowTracker(true); requestAnimationFrame(() => document.getElementById('district-tracker')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }} className="bg-white text-[#006A4E] hover:bg-emerald-50 py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2"><Plus className="size-4"/> Open district quests</button>
+            <button type="button" onClick={() => document.getElementById('travel-journal')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="border border-white/30 hover:bg-white/10 py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"><BookOpen className="size-4"/> {lang === 'bn' ? 'ভ্রমণ দিনলিপি' : 'Travel journal'}</button>
             <button type="button" onClick={() => onNavigate('planner')} className="border border-white/30 hover:bg-white/10 py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"><Compass className="size-4"/> Plan a trip</button>
           </div>
         </div>
@@ -237,6 +239,8 @@ export const ProfilePage = ({ lang, user, districts, divisions, destinations, fo
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">{filteredDistricts.map(d => <button key={d.id} type="button" onClick={() => onNavigate('district', d.id)} className={`text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border disabled:opacity-70 ${visited.has(d.id) ? 'bg-emerald-50 border-emerald-300 text-[#006A4E]' : 'border-slate-200 text-slate-700 hover:border-emerald-500'}`}><span className="truncate">{getName(d)}</span>{visited.has(d.id) ? <Check className="size-4 shrink-0"/> : <Plus className="size-4 shrink-0 text-slate-400"/>}</button>)}</div>
         </div>}
       </section>
+
+      <TravelJournal key={user.id} districts={districts} lang={lang}/>
 
       <DistrictStickerBook key={user.id} districts={districts} divisions={divisions} user={user} lang={lang} onNavigate={onNavigate}/>
 

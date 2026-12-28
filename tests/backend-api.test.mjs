@@ -67,7 +67,7 @@ test('backend modules, authorization, validation, rate limiting and restart pers
         assert.equal(catalogue.response.headers.get('x-powered-by'), null);
         const docs = (await request('/api/docs')).data;
         assert.equal(docs.openapi, '3.0.3');
-        for (const file of ['auth', 'catalogue', 'journey', 'admin', 'exports']) {
+        for (const file of ['auth', 'catalogue', 'journey', 'journal', 'admin', 'exports']) {
             const source = readFileSync('server/routes/' + file + '.js', 'utf8');
             for (const match of source.matchAll(/app\.(get|post|patch|delete)\('([^']+)'/g)) {
                 const route = match[2].replace(/:([\w]+)/g, '{$1}');
@@ -177,8 +177,81 @@ test('backend modules, authorization, validation, rate limiting and restart pers
         assert.deepEqual((await request('/api/user/trips', 'GET', undefined, other.data.token)).data, []);
         assert.equal((await request('/api/user/trips/' + saved.data.id, 'DELETE', undefined, other.data.token)).response.status, 404);
 
+        // Private journal: validated, owner-scoped, separate from trips and quests.
+        const journal = '/api/user/journal';
+        const memory = { title: 'River memories', districtId: 'dist-dhaka', visitDate: '2020-02-29',
+            notes: 'নদীর পাশে একটি সুন্দর দিন', expenseBdt: 1200, rating: 5 };
+        const otherToken = other.data.token;
+        assert.equal((await request(journal)).response.status, 401);
+        assert.equal((await request(journal, 'POST', memory)).response.status, 401);
+        for (const invalid of [{ title: ' ' }, { districtId: 'unknown' }, { visitDate: '2020-02-30' },
+            { visitDate: '9999-01-01' }, { expenseBdt: -1 }, { expenseBdt: '100' }, { rating: 6 }, { notes: 'x'.repeat(5001) }])
+            assert.equal((await request(journal, 'POST', { ...memory, ...invalid }, token)).response.status, 400);
+        const createdMemory = await request(journal, 'POST', { ...memory, userId: other.data.user.id }, token);
+        assert.equal(createdMemory.response.status, 201);
+        assert.equal(createdMemory.data.userId, undefined);
+        assert.deepEqual(createdMemory.data.photos, []);
+        const memoryPath = journal + '/' + createdMemory.data.id;
+        assert.equal((await request(memoryPath, 'PATCH', { ...memory, rating: 0 }, token)).response.status, 400);
+        const edited = await request(memoryPath, 'PATCH', { ...memory, notes: 'Updated memories', rating: 4, expenseBdt: 0 }, token);
+        assert.equal(edited.response.status, 200);
+        assert.equal(edited.data.rating, 4);
+        assert.equal(edited.data.expenseBdt, 0);
+        const newer = await request(journal, 'POST', { title: 'Newer memory', districtId: 'dist-sylhet', visitDate: '2020-03-01' }, token);
+        assert.equal(newer.data.expenseBdt, null);
+        assert.equal(newer.data.rating, null);
+        assert.equal((await request(journal, 'GET', undefined, token)).data[0].id, newer.data.id);
+        const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR0sAAAAASUVORK5CYII=', 'base64');
+        const upload = (auth, body = png, type = 'image/png', endpoint = memoryPath + '/photos') => fetch(base + endpoint,
+            { method: 'POST', headers: { ...(auth ? { Authorization: 'Bearer ' + auth } : {}), 'Content-Type': type }, body });
+        assert.equal((await upload(null)).status, 401);
+        assert.equal((await upload(otherToken)).status, 404);
+        assert.equal((await upload(token, Buffer.from('not an image'))).status, 400);
+        assert.equal((await upload(token, png, 'image/svg+xml')).status, 400);
+        assert.equal((await upload(token, Buffer.alloc(2 * 1024 * 1024 + 1))).status, 413);
+        const photos = [];
+        for (let i = 0; i < 3; i++) {
+            const uploaded = await upload(token);
+            assert.equal(uploaded.status, 201);
+            const photo = await uploaded.json();
+            assert.equal(photo.data, undefined);
+            assert.equal(photo.sizeBytes, png.length);
+            photos.push(photo);
+        }
+        assert.equal((await upload(token)).status, 409);
+        const photoPath = memoryPath + '/photos/' + photos[0].id;
+        assert.equal((await fetch(base + photoPath)).status, 401);
+        const retrievedPhoto = await fetch(base + photoPath, { headers: { Cookie: cookie.split(';')[0] } });
+        assert.equal(retrievedPhoto.status, 200);
+        assert.equal(retrievedPhoto.headers.get('content-type'), 'image/png');
+        assert.equal(retrievedPhoto.headers.get('cache-control'), 'no-store');
+        assert.deepEqual(Buffer.from(await retrievedPhoto.arrayBuffer()), png);
+        for (const wrongToken of [otherToken, admin.data.token]) {
+            assert.deepEqual((await request(journal, 'GET', undefined, wrongToken)).data, []);
+            assert.equal((await request(memoryPath, 'PATCH', memory, wrongToken)).response.status, 404);
+            assert.equal((await request(memoryPath, 'DELETE', undefined, wrongToken)).response.status, 404);
+            assert.equal((await request(photoPath, 'DELETE', undefined, wrongToken)).response.status, 404);
+            assert.equal((await fetch(base + photoPath, { headers: { Authorization: 'Bearer ' + wrongToken } })).status, 404);
+        }
+        const mismatchedPath = journal + '/' + newer.data.id + '/photos/' + photos[0].id;
+        assert.equal((await fetch(base + mismatchedPath, { headers: { Authorization: 'Bearer ' + token } })).status, 404);
+        assert.equal((await request(memoryPath + '/photos/' + photos[2].id, 'DELETE', undefined, token)).response.status, 200);
+
         await stop();
         await start();
+        const savedMemories = (await request(journal, 'GET', undefined, token)).data;
+        assert.equal(savedMemories.length, 2);
+        const persistedMemory = savedMemories.find(e => e.id === createdMemory.data.id);
+        assert.equal(persistedMemory.notes, 'Updated memories');
+        assert.equal(persistedMemory.expenseBdt, 0);
+        assert.equal(persistedMemory.photos.length, 2);
+        assert.equal(persistedMemory.photos[0].data, undefined);
+        const persistedPhoto = await fetch(base + photoPath, { headers: { Authorization: 'Bearer ' + token } });
+        assert.deepEqual(Buffer.from(await persistedPhoto.arrayBuffer()), png);
+        assert.equal((await request(memoryPath, 'DELETE', undefined, token)).response.status, 200);
+        assert.equal((await fetch(base + photoPath, { headers: { Authorization: 'Bearer ' + token } })).status, 404);
+        assert.equal((await request(journal, 'GET', undefined, token)).data.length, 1);
+
         const persistedTrips = (await request('/api/user/trips', 'GET', undefined, token)).data;
         assert.equal(persistedTrips[0].id, saved.data.id);
         assert.equal(persistedTrips[0].totalEstimatedBdt, estimate.data.costs.totalBdt);
@@ -192,6 +265,7 @@ test('backend modules, authorization, validation, rate limiting and restart pers
         const suspension = await request('/api/admin/users/' + registered.data.user.id, 'PATCH', { isSuspended: true }, admin.data.token);
         assert.equal(suspension.response.status, 200);
         assert.equal((await request('/api/user/trips', 'GET', undefined, loggedIn.data.token)).response.status, 401);
+        assert.equal((await request(journal, 'GET', undefined, loggedIn.data.token)).response.status, 401);
         const logout = await request('/api/auth/logout', 'POST');
         assert.match(logout.response.headers.get('set-cookie'), /bv_token=;/);
 

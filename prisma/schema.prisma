@@ -157,6 +157,7 @@ model User {
   districtQuestProgress Json?
   sortOrder Int @default(0)
   trips Trip[]
+  journalEntries TravelJournalEntry[]
 }
 
 model Trip {
@@ -188,3 +189,31 @@ model QuizAttempt {
   sortOrder Int @default(0)
 }
 
+
+// Private memories; separate from planned trips and completed district quests.
+model TravelJournalEntry {
+  id String @id @default(uuid())
+  userId String
+  districtId String
+  title String
+  visitDate String
+  notes String
+  expenseBdt Int?
+  rating Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  photos TravelJournalPhoto[]
+  @@index([userId, visitDate])
+}
+
+model TravelJournalPhoto {
+  id String @id @default(uuid())
+  entryId String
+  contentType String
+  sizeBytes Int
+  data Bytes
+  createdAt DateTime @default(now())
+  entry TravelJournalEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  @@index([entryId])
+}
