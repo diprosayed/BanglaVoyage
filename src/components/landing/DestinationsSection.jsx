@@ -37,8 +37,8 @@ const useBoundDestinations = (destinations) => {
 /**
  * The editorial destination collection.
  *
- * Uses an asymmetric grid: wide and tall frames break the rhythm so the
- * section reads as a magazine spread rather than a list of equal cards.
+ * Consistent 4:6 portrait frames and equal column spans keep destination
+ * cards aligned while preserving the responsive grid.
  */
 export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
     const items = useBoundDestinations(destinations);
@@ -51,18 +51,6 @@ export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
         }
         // Fall back to the district search rather than a broken destination page.
         onNavigate('explore', '', item.name);
-    };
-
-    const spanClass = (span) => {
-        if (span === 'wide') return 'sm:col-span-2 lg:col-span-2';
-        if (span === 'tall') return 'sm:row-span-2';
-        return '';
-    };
-
-    const frameClass = (span) => {
-        if (span === 'wide') return 'aspect-[16/10] sm:aspect-[21/10]';
-        if (span === 'tall') return 'aspect-[4/5] sm:aspect-[3/4] sm:row-span-2';
-        return 'aspect-[4/3]';
     };
 
     return (
@@ -88,13 +76,13 @@ export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
                         <Reveal
                             key={item.key}
                             delay={(index % 4) + 1}
-                            className={`group ${spanClass(item.span)}`}
+                            className="group"
                         >
                             <article className="flex h-full flex-col">
                                 <button
                                     type="button"
                                     onClick={() => open(item)}
-                                    className={`relative block w-full overflow-hidden bg-cream-200 text-left ${frameClass(item.span)}`}
+                                    className="relative block aspect-[4/6] w-full shrink-0 overflow-hidden bg-cream-200 text-left"
                                 >
                                     <SafeImage
                                         src={item.image}
@@ -122,7 +110,7 @@ export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
                                     <p className="mt-2.5 max-w-md text-[0.9rem] leading-[1.8] text-charcoal-600">
                                         {isBn ? item.descriptionBn : item.description}
                                     </p>
-                                    <div className="mt-4">
+                                    <div className="mt-auto pt-4">
                                         <EditorialLink onClick={() => open(item)} tone="dark">
                                             {t.destinationsExplore}
                                         </EditorialLink>
