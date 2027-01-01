@@ -1,0 +1,177 @@
+import React, { useEffect, useState, useCallback } from 'react';
+import { Search, ArrowDown } from 'lucide-react';
+import { heroMedia } from '../../data/landingContent.js';
+import { useScrolled } from '../Editorial.jsx';
+import { YouTubeBackdrop } from './YouTubeBackdrop.jsx';
+
+/**
+ * Cinematic full-bleed hero.
+ *
+ * Background priority:
+ *   1. A muted YouTube video that plays on load and keeps playing for the
+ *      whole session.
+ *   2. A static poster photograph, used only if the video cannot be played
+ *      at all.
+ *
+ * The video is skipped only when the visitor has asked for reduced motion.
+ */
+export const Hero = ({ lang, t, onNavigate, onQuickSearch }) => {
+    const [query, setQuery] = useState('');
+    const [canPlayVideo, setCanPlayVideo] = useState(false);
+    const [videoReady, setVideoReady] = useState(false);
+    const scrolled = useScrolled(60);
+
+    useEffect(() => {
+        const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        /**
+         * The video plays on load and keeps playing for the whole session.
+         *
+         * Only a visitor who has asked for reduced motion is opted out —
+         * that is an explicit accessibility preference. Everything else
+         * (screen size, connection speed) still gets the video, because the
+         * poster alone would leave the hero looking broken rather than
+         * deliberately calm.
+         */
+        const evaluate = () => {
+            setCanPlayVideo(!reducedQuery.matches);
+        };
+
+        evaluate();
+
+        reducedQuery.addEventListener('change', evaluate);
+        return () => {
+            reducedQuery.removeEventListener('change', evaluate);
+        };
+    }, []);
+
+    const handleVideoReady = useCallback(() => setVideoReady(true), []);
+    const handleVideoError = useCallback(() => {
+        setCanPlayVideo(false);
+        setVideoReady(false);
+    }, []);
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        const term = query.trim();
+        if (term) onQuickSearch(term);
+        else onNavigate('explore');
+    };
+
+    return (
+        <section
+            id="hero"
+            aria-label={t.heroEyebrow}
+            className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-forest-950"
+        >
+            {/* Poster photograph — always present, becomes the fallback. */}
+            <div className="absolute inset-0 -z-20">
+                <img
+                    src={heroMedia.poster}
+                    alt=""
+                    aria-hidden="true"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover grade-warm"
+                />
+            </div>
+
+            {/*
+              The YouTube backdrop, layered over the poster. It is mounted as
+              soon as the section renders so the player can start fetching
+              immediately — waiting for a "ready" signal before mounting would
+              delay the first frame and lose the autoplay window.
+            */}
+            {canPlayVideo && (
+                <div className="absolute inset-0 -z-10 overflow-hidden">
+                    <YouTubeBackdrop
+                        videoId={heroMedia.youtubeId}
+                        startAt={heroMedia.youtubeStart}
+                        onReady={handleVideoReady}
+                        onError={handleVideoError}
+                        className="pointer-events-none absolute inset-0 h-full w-full"
+                    />
+                </div>
+            )}
+
+            {/* Readability scrim: darker at the base, lighter at the top. */}
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950 via-forest-950/65 to-forest-950/30"
+            />
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/70 via-transparent to-forest-950/20"
+            />
+
+            {/* Content */}
+            <div className="editorial-shell relative w-full pb-28 pt-32 sm:pb-20 lg:pb-24 lg:pt-40">
+                <div className="max-w-4xl">
+                    <h1 className="display-heading heading-hero text-cream-100">
+                        <span className="block">{t.heroTitleLine1}</span>
+                        <span className="block italic text-gold-300">{t.heroTitleLine2}</span>
+                    </h1>
+
+                    <p className="mt-7 max-w-2xl text-[1rem] leading-[1.85] text-cream-200/85 sm:text-[1.0625rem]">
+                        {t.heroBody}
+                    </p>
+
+                    {/* Search */}
+                    <form
+                        onSubmit={handleSubmit}
+                        role="search"
+                        className="mt-9 flex w-full max-w-2xl flex-col gap-2 border border-cream-100/25 bg-forest-950/45 p-2 backdrop-blur-md sm:flex-row sm:items-center"
+                    >
+                        <div className="flex min-w-0 flex-1 items-center gap-3 px-3">
+                            <Search className="h-4 w-4 shrink-0 text-gold-500" aria-hidden="true" />
+                            <input
+                                type="search"
+                                value={query}
+                                onChange={(event) => setQuery(event.target.value)}
+                                aria-label={t.heroSearchLabel}
+                                placeholder={t.searchPlaceholder}
+                                className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-cream-100 placeholder:text-cream-200/55 focus:outline-none"
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            className="btn-editorial btn-editorial--gold justify-center whitespace-nowrap"
+                        >
+                            {t.exploreBtn}
+                        </button>
+                    </form>
+
+                    {/* Calls to action */}
+                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                        <button
+                            type="button"
+                            onClick={() => onNavigate('explore')}
+                            className="btn-editorial btn-editorial--gold justify-center"
+                        >
+                            {t.heroCtaPrimary}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => onNavigate('planner')}
+                            className="btn-editorial btn-editorial--outline-light justify-center"
+                        >
+                            {t.heroCtaSecondary}
+                        </button>
+                    </div>
+                </div>
+
+                {/* Scroll indicator */}
+                <div
+                    className={`mt-14 hidden items-center gap-4 text-cream-200/60 transition-opacity duration-500 lg:flex ${
+                        scrolled ? 'opacity-0' : 'opacity-100'
+                    }`}
+                >
+                    <span className="eyebrow">{t.heroScroll}</span>
+                    <span aria-hidden="true" className="relative block h-10 w-px bg-cream-100/30">
+                        <span className="absolute left-0 top-0 block h-4 w-px animate-[scrollHint_2.4s_ease-in-out_infinite] bg-gold-500" />
+                    </span>
+                </div>
+            </div>
+        </section>
+    );
+};

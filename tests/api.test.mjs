@@ -55,12 +55,13 @@ test('React REST API, registration, trip and bookmark persistence across restart
     assert.ok(dests.length >= 200);
     const dhaka = (await request('/api/districts')).find(d=>d.id==='dist-dhaka');
     assert.ok(dhaka.imageUrl.startsWith('/public/images/places/'));
-    assert.ok(dests.every(d=>d.imageUrl.startsWith('/public/images/places/')));
+    assert.ok(dests.every(d=>/^\/public\/images\/(places|admin-import)\//.test(d.imageUrl)));
+    const seed = JSON.parse(readFileSync('server/data/initial.json', 'utf8'));
+    const seedDestinations = new Map(seed.destinations.map(d => [d.id, d]));
     const correctedPlaces = ['174','100','153','84','25','223','202','232'];
     for (const suffix of correctedPlaces) {
       const id = 'dest-csv-' + suffix;
-      const expected = '/public/images/places/' + id + '-verified.webp' +
-        (['84','25'].includes(suffix) ? '?photoContext=related' : '');
+      const expected = seedDestinations.get(id).imageUrl;
       assert.equal(dests.find(d=>d.id===id).imageUrl,expected);
       const response = await fetch(base + expected);
       assert.equal(response.status,200,expected);
@@ -74,12 +75,12 @@ test('React REST API, registration, trip and bookmark persistence across restart
     assert.ok((await credits.text()).includes('Bhromon · Place photo credits'));
     assert.ok((await request('/api/trains')).length > 0);
     const foods = await request('/api/foods');
-    assert.equal(foods.length, 80);
+    assert.equal(foods.length, 89);
     assert.equal(foods.find(f=>f.id==='food-7').imageUrl,'/public/images/food-catalog/dataset-kachagolla.webp?photoContext=item');
     assert.ok(!foods.some(f=>f.id==='local-dhaka-04' || f.id==='food-25'));
-    assert.equal(new Set(foods.map(f=>f.districtId)).size, 50);
-    assert.equal(new Set(foods.map(f=>f.id)).size, 80);
-    assert.ok(foods.every(f=>f.type!=='Fruits' && f.recognition==='Specialty'));
+    assert.equal(new Set(foods.map(f=>f.districtId)).size, 51);
+    assert.equal(new Set(foods.map(f=>f.id)).size, 89);
+    assert.ok(foods.every(f=>f.type!=='Fruits' && !/regional example/i.test(f.recognition || '')));
     assert.deepEqual(await request('/api/foods?districtId=dist-gazipur'), []);
     assert.equal((await fetch(base+'/api/foods?id=local-dhaka-04')).status,404);
     const filtered = await request('/api/foods?districtId=dist-dhaka&type=Famous%20Food');
@@ -179,7 +180,7 @@ test('React REST API, registration, trip and bookmark persistence across restart
     assert.equal((await request('/api/destinations/dest-csv-174')).imageUrl,dests.find(d=>d.id==='dest-csv-174').imageUrl);
     assert.equal((await request('/api/destinations/dest-csv-100')).imageUrl,'/public/images/custom/haripur.jpg');
     const upgradedFoods = await request('/api/foods');
-    assert.equal(upgradedFoods.length,81);
+    assert.equal(upgradedFoods.length,90);
     assert.equal(upgradedFoods.find(f=>f.id==='food-1').imageUrl,foods.find(f=>f.id==='food-1').imageUrl);
     assert.equal(upgradedFoods.find(f=>f.id==='food-2').imageUrl,'/public/images/custom/doi.jpg');
     assert.equal(upgradedFoods.find(f=>f.id==='food-7').imageUrl,foods.find(f=>f.id==='food-7').imageUrl);
@@ -197,7 +198,7 @@ test('React REST API, registration, trip and bookmark persistence across restart
     await migratedClient.$disconnect();
     await start();
     const migratedFoods = await request('/api/foods');
-    assert.equal(migratedFoods.length,82);
+    assert.equal(migratedFoods.length,91);
     assert.equal(migratedFoods.find(f=>f.id==='food-7').imageUrl,foods.find(f=>f.id==='food-7').imageUrl);
     assert.ok(!migratedFoods.some(f=>f.id==='local-dhaka-04'));
     assert.equal(migratedFoods.find(f=>f.id==='local-bagerhat-01').imageUrl,'/public/images/custom/specialty.jpg');

@@ -10,3 +10,17 @@ coverage/
 prisma/*.sqlite*
 
 public/images/admin-uploads/
+
+# Boundary GeoJSON cache used by scripts/build-bd-districts.mjs.
+# The simplified district boundaries are committed as
+# src/data/bdDistricts.js, so the cache is only a convenience for
+# regenerating them — not a source artifact.
+scripts/.cache/
+
+# Local dev-server logs
+.devserver.log
+.devserver.err
+
+# Local screenshot scratch space and the throwaway scripts that fill it.
+.tmp-shots/
+scripts/.tmp-*.mjs
