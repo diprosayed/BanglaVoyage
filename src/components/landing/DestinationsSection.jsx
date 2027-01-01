@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useSyncExternalStore } from 'react';
 import { destinationCollection } from '../../data/landingContent.js';
 import { SectionHeading, EditorialLink, SectionIndex } from '../Editorial.jsx';
 import { Reveal } from '../Reveal.jsx';
@@ -34,14 +34,38 @@ const useBoundDestinations = (destinations) => {
     }, [destinations]);
 };
 
+// Tailwind's sm and lg breakpoints determine how many independent stacks
+// are visible. Subscribe only when a breakpoint changes, not on every resize.
+const tabletQuery = '(min-width: 40rem)';
+const desktopQuery = '(min-width: 64rem)';
+const getColumnCount = () => window.matchMedia(desktopQuery).matches ? 4
+    : window.matchMedia(tabletQuery).matches ? 2 : 1;
+const subscribeColumns = (onChange) => {
+    const queries = [window.matchMedia(tabletQuery), window.matchMedia(desktopQuery)];
+    queries.forEach(query => query.addEventListener('change', onChange));
+    return () => queries.forEach(query => query.removeEventListener('change', onChange));
+};
+
+export const groupDestinationCards = (items, count) => {
+    const columns = Array.from({ length: count }, () => []);
+    items.forEach((item, index) => {
+        const large = (Math.floor(index / count) + index % count) % 2 === 1;
+        columns[index % count].push({ item, index, frame: count === 1 ? 'aspect-[4/5]' : large ? 'aspect-[4/6]' : 'aspect-square' });
+    });
+    return columns;
+};
+
 /**
  * The editorial destination collection.
  *
  * Alternate square and 4:6 portrait frames in a checkerboard pattern.
- * Each new row reverses the sizes; card widths and grid rows stay aligned.
+ * Each column stacks independently, so a short card doesn't leave a
+ * row-sized gap before the next card.
  */
 export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
     const items = useBoundDestinations(destinations);
+    const columnCount = useSyncExternalStore(subscribeColumns, getColumnCount, () => 1);
+    const columns = useMemo(() => groupDestinationCards(items, columnCount), [items, columnCount]);
     const isBn = lang === 'bn';
 
     const open = (item) => {
@@ -51,17 +75,6 @@ export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
         }
         // Fall back to the district search rather than a broken destination page.
         onNavigate('explore', '', item.name);
-    };
-
-    // In a two- or four-column grid reverse the starting size each row.
-    // Keep mobile cards a comfortable, consistent portrait size.
-    const frameClass = (index) => {
-        const isLarge = (columns) => (Math.floor(index / columns) + index % columns) % 2 === 1;
-        return [
-            'aspect-[4/5]',
-            isLarge(2) ? 'sm:aspect-[4/6]' : 'sm:aspect-square',
-            isLarge(4) ? 'lg:aspect-[4/6]' : 'lg:aspect-square',
-        ].join(' ');
     };
 
     return (
@@ -82,53 +95,57 @@ export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
                     </Reveal>
                 </div>
 
-                <div className="mt-14 grid auto-rows-auto grid-cols-1 items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14">
-                    {items.map((item, index) => (
-                        <Reveal
-                            key={item.key}
-                            delay={(index % 4) + 1}
-                            className="group"
-                        >
-                            <article className="flex flex-col">
-                                <button
-                                    type="button"
-                                    onClick={() => open(item)}
-                                    className={`relative block w-full shrink-0 overflow-hidden bg-cream-200 text-left ${frameClass(index)}`}
+                <div className="mt-14 grid grid-cols-1 items-start gap-x-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
+                    {columns.map((cards, columnIndex) => (
+                        <div key={columnIndex} className="flex min-w-0 flex-col gap-8">
+                            {cards.map(({ item, index, frame }) => (
+                                <Reveal
+                                    key={item.key}
+                                    delay={(index % 4) + 1}
+                                    className="group"
                                 >
-                                    <SafeImage
-                                        src={item.image}
-                                        alt={`${isBn ? item.nameBn : item.name} — ${isBn ? item.districtBn : item.district}`}
-                                        className="frame-img frame-img--slow"
-                                    />
-                                    <span
-                                        aria-hidden="true"
-                                        className="absolute inset-0 bg-gradient-to-t from-forest-950/55 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-95"
-                                    />
-                                    <span className="absolute left-4 top-4">
-                                        <span className="eyebrow inline-block bg-forest-950/55 px-2.5 py-1.5 text-cream-100 backdrop-blur-sm">
-                                            {isBn ? item.districtBn : item.district}
-                                        </span>
-                                    </span>
-                                </button>
+                                    <article className="flex flex-col">
+                                        <button
+                                            type="button"
+                                            onClick={() => open(item)}
+                                            className={`relative block w-full shrink-0 overflow-hidden bg-cream-200 text-left ${frame}`}
+                                        >
+                                            <SafeImage
+                                                src={item.image}
+                                                alt={`${isBn ? item.nameBn : item.name} — ${isBn ? item.districtBn : item.district}`}
+                                                className="frame-img frame-img--slow"
+                                            />
+                                            <span
+                                                aria-hidden="true"
+                                                className="absolute inset-0 bg-gradient-to-t from-forest-950/55 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-95"
+                                            />
+                                            <span className="absolute left-4 top-4">
+                                                <span className="eyebrow inline-block bg-forest-950/55 px-2.5 py-1.5 text-cream-100 backdrop-blur-sm">
+                                                    {isBn ? item.districtBn : item.district}
+                                                </span>
+                                            </span>
+                                        </button>
 
-                                <div className="flex flex-col pt-4">
-                                    <div className="flex items-baseline gap-3">
-                                        <SectionIndex>{String(index + 1).padStart(2, '0')}</SectionIndex>
-                                        <h3 className="display-heading heading-card text-charcoal-900">
-                                            {isBn ? item.nameBn : item.name}
-                                        </h3>
-                                    </div>
-                                    <p className="mt-2.5 max-w-md text-[0.9rem] leading-[1.8] text-charcoal-600">
-                                        {isBn ? item.descriptionBn : item.description}
-                                    </p>
-                                    <div className="mt-4">
-                                        <EditorialLink onClick={() => open(item)} tone="dark">
-                                            {t.destinationsExplore}
-                                        </EditorialLink>
-                                    </div>
-                                </div>
-                            </article>
-                        </Reveal>
+                                        <div className="flex flex-col pt-4">
+                                            <div className="flex items-baseline gap-3">
+                                                <SectionIndex>{String(index + 1).padStart(2, '0')}</SectionIndex>
+                                                <h3 className="display-heading heading-card text-charcoal-900">
+                                                    {isBn ? item.nameBn : item.name}
+                                                </h3>
+                                            </div>
+                                            <p className="mt-2.5 max-w-md text-[0.9rem] leading-[1.8] text-charcoal-600">
+                                                {isBn ? item.descriptionBn : item.description}
+                                            </p>
+                                            <div className="mt-4">
+                                                <EditorialLink onClick={() => open(item)} tone="dark">
+                                                    {t.destinationsExplore}
+                                                </EditorialLink>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </Reveal>
+                            ))}
+                        </div>
                     ))}
                 </div>
             </div>
