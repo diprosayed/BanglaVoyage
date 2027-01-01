@@ -37,8 +37,8 @@ const useBoundDestinations = (destinations) => {
 /**
  * The editorial destination collection.
  *
- * Consistent 4:6 portrait frames and equal column spans keep destination
- * cards aligned while preserving the responsive grid.
+ * Alternate square and 4:6 portrait frames in a checkerboard pattern.
+ * Each new row reverses the sizes; card widths and grid rows stay aligned.
  */
 export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
     const items = useBoundDestinations(destinations);
@@ -51,6 +51,17 @@ export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
         }
         // Fall back to the district search rather than a broken destination page.
         onNavigate('explore', '', item.name);
+    };
+
+    // In a two- or four-column grid reverse the starting size each row.
+    // Keep mobile cards a comfortable, consistent portrait size.
+    const frameClass = (index) => {
+        const isLarge = (columns) => (Math.floor(index / columns) + index % columns) % 2 === 1;
+        return [
+            'aspect-[4/5]',
+            isLarge(2) ? 'sm:aspect-[4/6]' : 'sm:aspect-square',
+            isLarge(4) ? 'lg:aspect-[4/6]' : 'lg:aspect-square',
+        ].join(' ');
     };
 
     return (
@@ -71,18 +82,18 @@ export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
                     </Reveal>
                 </div>
 
-                <div className="mt-14 grid auto-rows-auto grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14">
+                <div className="mt-14 grid auto-rows-auto grid-cols-1 items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14">
                     {items.map((item, index) => (
                         <Reveal
                             key={item.key}
                             delay={(index % 4) + 1}
                             className="group"
                         >
-                            <article className="flex h-full flex-col">
+                            <article className="flex flex-col">
                                 <button
                                     type="button"
                                     onClick={() => open(item)}
-                                    className="relative block aspect-[4/6] w-full shrink-0 overflow-hidden bg-cream-200 text-left"
+                                    className={`relative block w-full shrink-0 overflow-hidden bg-cream-200 text-left ${frameClass(index)}`}
                                 >
                                     <SafeImage
                                         src={item.image}
@@ -100,7 +111,7 @@ export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
                                     </span>
                                 </button>
 
-                                <div className="flex flex-1 flex-col pt-4">
+                                <div className="flex flex-col pt-4">
                                     <div className="flex items-baseline gap-3">
                                         <SectionIndex>{String(index + 1).padStart(2, '0')}</SectionIndex>
                                         <h3 className="display-heading heading-card text-charcoal-900">
@@ -110,7 +121,7 @@ export const DestinationsSection = ({ lang, t, destinations, onNavigate }) => {
                                     <p className="mt-2.5 max-w-md text-[0.9rem] leading-[1.8] text-charcoal-600">
                                         {isBn ? item.descriptionBn : item.description}
                                     </p>
-                                    <div className="mt-auto pt-4">
+                                    <div className="mt-4">
                                         <EditorialLink onClick={() => open(item)} tone="dark">
                                             {t.destinationsExplore}
                                         </EditorialLink>
