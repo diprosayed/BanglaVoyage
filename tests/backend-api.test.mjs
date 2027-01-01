@@ -65,9 +65,17 @@ test('backend modules, authorization, validation, rate limiting and restart pers
         assert.equal(catalogue.response.headers.get('x-content-type-options'), 'nosniff');
         assert.equal(catalogue.response.headers.get('x-frame-options'), 'SAMEORIGIN');
         assert.equal(catalogue.response.headers.get('x-powered-by'), null);
+        const assistant = await request('/api/assistant', 'POST', { message: 'Dhaka to Sylhet bus travel budget', people: 3, days: 2, travelDate: '2027-01-15' });
+        assert.equal(assistant.response.status, 200);
+        assert.equal(assistant.data.source, 'calculator');
+        assert.equal(assistant.data.budget.travelDate, '2027-01-15');
+        assert.ok(assistant.data.budget.totalBdt > 0);
+        assert.equal(assistant.data.budget.oneWayBdt + assistant.data.budget.returnBdt, assistant.data.budget.breakdown.transportBdt);
+        assert.equal((await request('/api/assistant', 'POST', { message: 'Dhaka to Sylhet budget', travelDate: '2027-02-30' })).response.status, 400);
+        assert.equal((await request('/api/assistant', 'POST', { message: 'write a python script' })).data.source, 'guard');
         const docs = (await request('/api/docs')).data;
         assert.equal(docs.openapi, '3.0.3');
-        for (const file of ['auth', 'catalogue', 'journey', 'journal', 'admin', 'exports']) {
+        for (const file of ['auth', 'catalogue', 'journey', 'journal', 'admin', 'exports', 'assistant']) {
             const source = readFileSync('server/routes/' + file + '.js', 'utf8');
             for (const match of source.matchAll(/app\.(get|post|patch|delete)\('([^']+)'/g)) {
                 const route = match[2].replace(/:([\w]+)/g, '{$1}');

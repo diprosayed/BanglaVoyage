@@ -2934,6 +2934,102 @@
           }
         ]
       }
+    },
+    "/api/assistant": {
+      "post": {
+        "summary": "Ask the Bangladesh travel assistant (public, rate limited)",
+        "tags": [
+          "Assistant"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 800
+                  },
+                  "history": {
+                    "type": "array",
+                    "maxItems": 12,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "model"
+                          ]
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "lang": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "bn"
+                    ]
+                  },
+                  "people": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  "days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 15
+                  },
+                  "travelStyle": {
+                    "type": "string",
+                    "enum": [
+                      "Budget",
+                      "Standard",
+                      "Comfortable"
+                    ]
+                  },
+                  "travelDate": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Catalogue, calculator, off-topic guard or Gemini reply; calculator includes a district-centre budget and warning details"
+          },
+          "400": {
+            "description": "Invalid message or date"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "502": {
+            "description": "Gemini unavailable or rejected the provider request"
+          },
+          "503": {
+            "description": "Gemini not configured or busy"
+          },
+          "504": {
+            "description": "Gemini timed out"
+          }
+        }
+      }
     }
   },
   "components": {

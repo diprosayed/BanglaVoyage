@@ -28,6 +28,9 @@ export function usableVerifiedFares(records, districts, today = bangladeshDate()
         f.validThrough >= today);
 }
 const configured = JSON.parse(readFileSync(new URL('./data/verified-fares.json', import.meta.url), 'utf8')).fares;
+export function getVerifiedFares(districts, today = bangladeshDate()) {
+    return usableVerifiedFares(configured, districts, today);
+}
 const normalized = value => String(value || '').trim().toLowerCase();
 function validCoords(p) {
     return Number.isFinite(p?.lat) && Number.isFinite(p?.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;

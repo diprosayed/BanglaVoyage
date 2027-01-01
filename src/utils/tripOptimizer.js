@@ -105,7 +105,7 @@ function verifiedFare(a, b, config, date) {
     return (config.verifiedFares || []).filter(f => f.fromDistrictId === a.id && f.toDistrictId === b.id &&
         f.validFrom <= date && date <= f.validThrough).sort((a, b) => b.verifiedOn.localeCompare(a.verifiedOn))[0] || null;
 }
-function legModel(a, b, config, date) {
+export function legModel(a, b, config, date) {
     const season = seasonalProfile(date);
     const mode = config.transportMode || 'Mixed';
     const same = Boolean(a.districtId && a.districtId === b.districtId);
@@ -163,7 +163,7 @@ function allocateDays(legs, n, days) {
             if (day === days && end !== n) continue;
             for (let begin = 0; begin <= end; begin++) {
                 if (!Number.isFinite(costs[day - 1][begin])) continue;
-                const hours = prefix[end] - prefix[begin] + (day === days ? legs[n].travelTimeHours : 0);
+                const hours = prefix[end] - prefix[begin] + (day === days ? (legs[n]?.travelTimeHours || 0) : 0);
                 const overload = Math.max(0, hours - 10);
                 const score = costs[day - 1][begin] + 1000 * overload ** 2 + hours ** 2 + (begin === end && end < n ? 0.01 : 0);
                 if (score < costs[day][end]) { costs[day][end] = score; parent[day][end] = begin; }
@@ -238,19 +238,19 @@ export function generateItinerary(config) {
         const optimized = improveTour(start, nn, objective);
         ordered = tourLength(optimized) <= tourLength(selected) ? optimized : selected;
     }
-    const points = [start, ...ordered, start];
+    const points = [start, ...ordered, ...(config.roundTrip === false ? [] : [start])];
     const legs = n ? points.slice(0, -1).map((p, i) => legModel(p, points[i + 1], config, config.travelDate)) : [];
     const segments = n ? allocateDays(legs, n, days) : Array.from({length: days}, () => [0, 0]);
     const dayPlans = segments.map(([begin, end], index) => {
         const date = addDays(config.travelDate, index), stops = ordered.slice(begin, end);
         const indices = Array.from({length: end - begin}, (_, k) => begin + k);
-        if (n && index === days - 1) indices.push(n);
+        if (n && config.roundTrip !== false && index === days - 1) indices.push(n);
         const dayLegs = indices.map(i => legModel(points[i], points[i + 1], config, date));
         const distanceKm = round1(dayLegs.reduce((sum, leg) => sum + leg.distanceKm, 0));
         const travelTimeHours = round1(dayLegs.reduce((sum, leg) => sum + leg.travelTimeHours, 0));
         const activeHours = round1(travelTimeHours + stops.length * 2);
         const title = stops.length ? `Day ${index + 1}: ${stops.map(s => s.name).join(' & ')}`
-            : index === days - 1 && n ? `Day ${index + 1}: Return to ${config.startLocation}` : `Day ${index + 1}: Leisure / rest`;
+            : index === days - 1 && n && config.roundTrip !== false ? `Day ${index + 1}: Return to ${config.startLocation}` : `Day ${index + 1}: Leisure / rest`;
         return { day: index + 1, date, title, stops, legs: dayLegs, distanceKm, travelTimeHours, activeHours, overloaded: activeHours > 10 || travelTimeHours > 8 };
     });
     const totalDistanceKm = round1(dayPlans.reduce((sum, d) => sum + d.distanceKm, 0));
