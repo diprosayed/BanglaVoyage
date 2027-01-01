@@ -52,7 +52,8 @@ export const LeafletMap = ({ center = [23.685, 90.3563], zoom = 7, markers = [],
             return;
         group.clearLayers();
         markers.forEach((m) => {
-            const color = m.visited ? '#006A4E' : '#F42A41';
+            if (!Number.isFinite(m.lat) || !Number.isFinite(m.lng)) return;
+            const color = m.emergency ? '#B91C1C' : m.visited ? '#006A4E' : '#F42A41';
             const circle = L.circleMarker([m.lat, m.lng], {
                 radius: m.visited !== undefined ? 8 : 7,
                 fillColor: color,
@@ -61,12 +62,17 @@ export const LeafletMap = ({ center = [23.685, 90.3563], zoom = 7, markers = [],
                 opacity: 1,
                 fillOpacity: 0.9,
             });
-            const popupContent = `
-        <div style="min-width:140px;font-family:'Inter','DM Sans','Hind Siliguri',sans-serif;">
-          <strong style="font-size:13px;color:#111827;">${m.title}</strong>
-          ${m.subtitle ? `<div style="font-size:11px;color:#4B5563;margin-top:2px;">${m.subtitle}</div>` : ''}
-        </div>
-      `;
+            const popupContent = document.createElement('div');
+            popupContent.style.minWidth = '140px';
+            const title = document.createElement('strong');
+            title.textContent = m.title || '';
+            popupContent.append(title);
+            if (m.subtitle) {
+                const subtitle = document.createElement('div');
+                subtitle.textContent = m.subtitle;
+                subtitle.style.fontSize = '11px';
+                popupContent.append(subtitle);
+            }
             circle.bindPopup(popupContent);
             if (m.onClick) {
                 circle.on('click', () => m.onClick?.());

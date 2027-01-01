@@ -10,6 +10,7 @@ import { createAuthMiddleware, createAuthRateLimit, securityHeaders, configurePr
 import { RequestValidationError } from './server/validation.js';
 import { GeminiError } from './server/gemini.js';
 import { registerAuthRoutes } from './server/routes/auth.js';
+import { registerConditionsRoutes } from './server/routes/conditions.js';
 import { registerCatalogueRoutes } from './server/routes/catalogue.js';
 import { registerJourneyRoutes } from './server/routes/journey.js';
 import { registerJournalRoutes } from './server/routes/journal.js';
@@ -66,6 +67,7 @@ async function startServer() {
     }
     registerAuthRoutes(app, { JWT_SECRET, requireAuth, writeHandler });
     registerCatalogueRoutes(app);
+    registerConditionsRoutes(app, { writeHandler });
     registerJourneyRoutes(app, { requireAuth, writeHandler });
     registerJournalRoutes(app, { requireAuth, writeHandler });
     registerAdminRoutes(app, { requireAdmin, writeHandler, uploadDir });

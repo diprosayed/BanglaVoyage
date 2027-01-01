@@ -3030,6 +3030,222 @@
           }
         }
       }
+    },
+    "/api/districts/{id}/conditions": {
+      "get": {
+        "summary": "Read live conditions for a district",
+        "tags": [
+          "Catalogue"
+        ],
+        "description": "Public model forecast via Open-Meteo. Weather or marine can be null on provider failure; official warning status is always not_verified. Marine is requested for coastal beaches only. Cautions are planning cues, not official warnings.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Forecast and safety sources; no guaranteed live official warnings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "weather",
+                    "marine",
+                    "officialAlertStatus",
+                    "cautions",
+                    "warningSources"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "districtId": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "bestTime": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "officialAlertStatus": {
+                      "type": "string",
+                      "enum": [
+                        "not_verified"
+                      ]
+                    },
+                    "weather": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "Current conditions and five daily model forecasts"
+                    },
+                    "marine": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Up to three daily model sea-level and wave ranges"
+                    },
+                    "marineApplicable": {
+                      "type": "boolean"
+                    },
+                    "coastal": {
+                      "type": "boolean"
+                    },
+                    "fetchedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
+                    "cautions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string"
+                          },
+                          "date": {
+                            "type": "string",
+                            "format": "date"
+                          }
+                        }
+                      }
+                    },
+                    "warningSources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found or unpublished"
+          }
+        }
+      }
+    },
+    "/api/destinations/{id}/conditions": {
+      "get": {
+        "summary": "Read live conditions for a destination",
+        "tags": [
+          "Catalogue"
+        ],
+        "description": "Public model forecast via Open-Meteo. Weather or marine can be null on provider failure; official warning status is always not_verified. Marine is requested for coastal beaches only. Cautions are planning cues, not official warnings.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Forecast and safety sources; no guaranteed live official warnings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "weather",
+                    "marine",
+                    "officialAlertStatus",
+                    "cautions",
+                    "warningSources"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "districtId": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "bestTime": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "officialAlertStatus": {
+                      "type": "string",
+                      "enum": [
+                        "not_verified"
+                      ]
+                    },
+                    "weather": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "Current conditions and five daily model forecasts"
+                    },
+                    "marine": {
+                      "type": "array",
+                      "nullable": true,
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Up to three daily model sea-level and wave ranges"
+                    },
+                    "marineApplicable": {
+                      "type": "boolean"
+                    },
+                    "coastal": {
+                      "type": "boolean"
+                    },
+                    "fetchedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
+                    "cautions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string"
+                          },
+                          "date": {
+                            "type": "string",
+                            "format": "date"
+                          }
+                        }
+                      }
+                    },
+                    "warningSources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found or unpublished"
+          }
+        }
+      }
     }
   },
   "components": {

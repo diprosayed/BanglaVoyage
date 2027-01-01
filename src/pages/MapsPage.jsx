@@ -1,10 +1,13 @@
 import React, { useState, useMemo } from 'react';
-import { Download, Check } from 'lucide-react';
+import { Download, Check, ShieldAlert } from 'lucide-react';
+import { EmergencyContacts } from '../components/EmergencyContacts.jsx';
 import { LeafletMap } from '../components/LeafletMap.jsx';
 import { calculateTravelStats } from '../utils/tripOptimizer.js';
 export const MapsPage = ({ lang, divisions, districts, destinations, user, onNavigate, }) => {
     const [tab, setTab] = useState('explore_map');
     const [selectedDiv, setSelectedDiv] = useState('all');
+    const [emergencyDistrictId, setEmergencyDistrictId] = useState('');
+    const emergencyDistrict = districts.find(d => d.id === emergencyDistrictId);
     const [selectedCat, setSelectedCat] = useState('All');
     const filteredDestinations = useMemo(() => {
         return destinations.filter((d) => {
@@ -58,14 +61,16 @@ export const MapsPage = ({ lang, divisions, districts, destinations, user, onNav
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl self-start">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl self-start">
           <button type="button" onClick={() => setTab('explore_map')} className={`px-3.5 py-2 text-xs font-semibold rounded-lg cursor-pointer ${tab === 'explore_map' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'}`}>
             Bangladesh Map
           </button>
           <button type="button" onClick={() => setTab('bd_tracker')} className={`px-3.5 py-2 text-xs font-semibold rounded-lg cursor-pointer ${tab === 'bd_tracker' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'}`}>
             64 Districts Tracker
           </button>
-
+          <button type="button" onClick={() => setTab('emergency')} className={`px-3.5 py-2 text-xs font-semibold rounded-lg cursor-pointer flex items-center gap-1.5 ${tab === 'emergency' ? 'bg-white text-red-800 shadow-xs' : 'text-slate-600'}`}>
+            <ShieldAlert className="w-4 h-4"/>{lang === 'bn' ? 'জরুরি যোগাযোগ' : 'Emergency contacts'}
+          </button>
         </div>
       </div>
 
@@ -99,6 +104,23 @@ export const MapsPage = ({ lang, divisions, districts, destinations, user, onNav
                 onClick: () => onNavigate('destination', d.id),
             }))}/>
         </div>)}
+
+      {tab === 'emergency' && <div className="space-y-4">
+          <label className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+            {lang === 'bn' ? 'জেলা নির্বাচন করুন' : 'Select a district'}
+            <select value={emergencyDistrictId} onChange={e => setEmergencyDistrictId(e.target.value)} className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm">
+              <option value="">{lang === 'bn' ? 'সব জেলা' : 'All districts'}</option>
+              {[...districts].sort((a,b) => a.name.localeCompare(b.name)).map(d => <option key={d.id} value={d.id}>{lang === 'bn' ? d.nameBn : d.name}</option>)}
+            </select>
+          </label>
+          <LeafletMap center={emergencyDistrict ? [emergencyDistrict.lat, emergencyDistrict.lng] : [23.685, 90.3563]} zoom={emergencyDistrict ? 9 : 7} heightClass="h-[460px]" markers={districts.map(d => ({
+            id: d.id, lat: d.lat, lng: d.lng, title: lang === 'bn' ? d.nameBn : d.name,
+            subtitle: lang === 'bn' ? 'জরুরি সেবা: ৯৯৯' : 'Emergency contacts · 999',
+            onClick: () => setEmergencyDistrictId(d.id), emergency: true,
+          }))}/>
+          <p className="text-xs text-slate-500">{lang === 'bn' ? 'চিহ্নগুলো জেলার কেন্দ্র দেখায়; হাসপাতাল বা থানার সঠিক অবস্থান নয়।' : 'Markers represent district centres, not actual hospitals, police stations or dispatch locations. Select a marker to see its contacts.'}</p>
+          <EmergencyContacts district={emergencyDistrict} lang={lang}/>
+        </div>}
 
       {/* Tab 2: 64 Districts Visited Tracker */}
       {tab === 'bd_tracker' && (<div className="space-y-6">

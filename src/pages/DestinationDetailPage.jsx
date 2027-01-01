@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Bookmark, Hotel, Utensils, ShieldAlert, Train } from 'lucide-react';
 import { translations } from '../i18n/translations.js';
 import { SafeImage } from '../components/SafeImage.jsx';
+import { LiveConditions } from '../components/LiveConditions.jsx';
 import { BdBangladeshMap } from '../components/BdBangladeshMap.jsx';
 export const DestinationDetailPage = ({ destinationId, lang, user, onToggleSave, onNavigate, }) => {
     const t = translations[lang];
@@ -19,8 +20,10 @@ export const DestinationDetailPage = ({ destinationId, lang, user, onToggleSave,
             }
         })
             .catch(() => {
-            if (active)
+            if (active) {
+                setData(null);
                 setLoading(false);
+            }
         });
         return () => {
             active = false;
@@ -101,6 +104,8 @@ export const DestinationDetailPage = ({ destinationId, lang, user, onToggleSave,
               <div className="text-sm font-semibold text-slate-800 mt-0.5">{data.openingHours}</div>
             </div>
           </div>
+
+          <LiveConditions record={data} district={data.district || null} type="destinations" lang={lang}/>
 
           {/* Logistics */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100 text-sm">

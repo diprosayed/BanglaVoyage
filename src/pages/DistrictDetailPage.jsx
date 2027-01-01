@@ -3,6 +3,7 @@ import { CheckCircle2, Phone, Train, Hotel, Calendar } from 'lucide-react';
 import { translations } from '../i18n/translations.js';
 import { SafeImage } from '../components/SafeImage.jsx';
 import { BdBangladeshMap } from '../components/BdBangladeshMap.jsx';
+import { LiveConditions } from '../components/LiveConditions.jsx';
 import { DistrictQuest } from '../components/DistrictQuest.jsx';
 export const DistrictDetailPage = ({ districtId, lang, user, onUpdateTask, onCompleteQuest, onNavigate, }) => {
     const [data, setData] = useState(null);
@@ -82,6 +83,8 @@ export const DistrictDetailContent = ({ data, lang, user, onUpdateTask, onComple
       </div>
 
       <DistrictQuest key={data.id + ':' + (user?.id || 'guest')} district={data} lang={lang} user={user} onUpdateTask={onUpdateTask} onComplete={onCompleteQuest} onNavigate={onNavigate}/>
+
+      <LiveConditions record={data} lang={lang}/>
 
       {/* About & Practical Info */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

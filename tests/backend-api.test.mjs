@@ -75,7 +75,7 @@ test('backend modules, authorization, validation, rate limiting and restart pers
         assert.equal((await request('/api/assistant', 'POST', { message: 'write a python script' })).data.source, 'guard');
         const docs = (await request('/api/docs')).data;
         assert.equal(docs.openapi, '3.0.3');
-        for (const file of ['auth', 'catalogue', 'journey', 'journal', 'admin', 'exports', 'assistant']) {
+        for (const file of ['auth', 'catalogue', 'journey', 'journal', 'admin', 'exports', 'assistant', 'conditions']) {
             const source = readFileSync('server/routes/' + file + '.js', 'utf8');
             for (const match of source.matchAll(/app\.(get|post|patch|delete)\('([^']+)'/g)) {
                 const route = match[2].replace(/:([\w]+)/g, '{$1}');
@@ -83,6 +83,8 @@ test('backend modules, authorization, validation, rate limiting and restart pers
             }
         }
         assert.equal((await request('/api/does-not-exist')).response.status, 404);
+        assert.equal((await request('/api/destinations/nonexistent/conditions')).response.status, 404);
+        assert.equal((await request('/api/districts/nonexistent/conditions')).response.status, 404);
         assert.equal((await request('/api/user/trips')).response.status, 401);
         const destinations = (await request('/api/destinations')).data;
         assert.ok(destinations.length > 100);
