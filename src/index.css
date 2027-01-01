@@ -933,3 +933,43 @@
   }
 }
 
+
+/* Shared district-outline map: labels are georeferenced Leaflet tooltips. */
+.bd-district-map .bd-map-label {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  color: #103d32;
+  line-height: 1.15;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-shadow: 1px 0 #cfe3db, -1px 0 #cfe3db, 0 1px #cfe3db, 0 -1px #cfe3db;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.bd-district-map .bd-map-label::before { display: none; }
+.bd-shared-pin { display: flex; align-items: center; justify-content: center; }
+.bd-shared-pin__dot {
+  display: flex;
+  width: 14px; height: 14px;
+  align-items: center; justify-content: center;
+  border: 2px solid #fcfaf4;
+  border-radius: 50%;
+  background: #b91c35;
+  color: #fff;
+  font-size: 9px; font-weight: 700; line-height: 1;
+  box-shadow: 0 1px 4px #0c332a80;
+}
+.bd-shared-pin__dot--food { background: #b66a15; }
+.bd-shared-pin__dot--emergency { background: #b91c35; font-size: 13px; width: 17px; height: 17px; }
+.bd-shared-pin__dot--group { width: 23px; height: 23px; background: #0c332a; font-size: 10px; }
+.bd-shared-pin:hover .bd-shared-pin__dot,
+.bd-shared-pin:focus-visible .bd-shared-pin__dot { outline: 2px solid #0c332a; outline-offset: 2px; }
+.bd-district-map path[role="button"]:focus-visible { outline: none; stroke: #0c332a; stroke-width: 3px; }
+.bd-marker-menu { display: grid; gap: 5px; max-height: 230px; overflow: auto; }
+.bd-marker-menu__heading { font-weight: 700; color: #0c332a; margin: 0 0 3px !important; }
+.bd-marker-menu__button { padding: 6px 8px; text-align: left; border: 1px solid #a9cdba; border-radius: 5px; color: #0c332a; background: #f7f9f5; cursor: pointer; }
+.bd-marker-menu__button:hover, .bd-marker-menu__button:focus-visible { background: #a9cdba; }

@@ -41,6 +41,7 @@ export const HomePage = ({ lang, destinations, districts, foods, onNavigate, onQ
                 lang={lang}
                 t={t}
                 districts={districts}
+                destinations={destinations}
                 onNavigate={onNavigate}
             />
 

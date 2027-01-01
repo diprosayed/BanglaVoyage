@@ -124,6 +124,9 @@ export const DistrictDetailContent = ({ data, lang, user, onUpdateTask, onComple
             <div className="mt-4 px-4 pb-4 sm:px-6">
               <BdBangladeshMap
                 districtId={data.id}
+                district={data}
+                onSelectPlace={id => onNavigate('destination', id)}
+                onSelectDistrict={id => onNavigate('district', id)}
                 destinations={data.destinations}
                 foods={data.foods}
                 lang={lang}

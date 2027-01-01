@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Download, Check, ShieldAlert } from 'lucide-react';
 import { EmergencyContacts } from '../components/EmergencyContacts.jsx';
-import { LeafletMap } from '../components/LeafletMap.jsx';
+import { BdDistrictMap } from '../components/landing/BdDistrictMap.jsx';
 import { calculateTravelStats } from '../utils/tripOptimizer.js';
 export const MapsPage = ({ lang, divisions, districts, destinations, user, onNavigate, }) => {
     const [tab, setTab] = useState('explore_map');
@@ -57,7 +57,7 @@ export const MapsPage = ({ lang, divisions, districts, destinations, user, onNav
             {lang === 'bn' ? 'ইন্টারেক্টিভ ভ্রমণ মানচিত্র' : 'Interactive Travel Maps'}
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Explore destinations on OpenStreetMap and track your progress across all 64 districts of Bangladesh.
+            {lang === 'bn' ? 'বাংলাদেশের ৬৪ জেলার দর্শনীয় স্থান ও ভ্রমণের অগ্রগতি দেখুন।' : 'Explore destinations and track your progress across all 64 districts of Bangladesh.'}
           </p>
         </div>
 
@@ -95,14 +95,20 @@ export const MapsPage = ({ lang, divisions, districts, destinations, user, onNav
             </span>
           </div>
 
-          <LeafletMap center={[23.685, 90.3563]} zoom={7} heightClass="h-[520px]" markers={filteredDestinations.map((d) => ({
-                id: d.id,
-                lat: d.lat,
-                lng: d.lng,
-                title: d.name,
-                subtitle: `${d.category} · ${d.districtName}`,
-                onClick: () => onNavigate('destination', d.id),
-            }))}/>
+          <div className="h-[clamp(28rem,78vh,52rem)] w-full overflow-hidden rounded-xl border border-slate-200">
+            <BdDistrictMap districts={districts} destinations={filteredDestinations} lang={lang}
+              onSelect={id => onNavigate('district', id)} onDestination={id => onNavigate('destination', id)} focusSelected={false}/>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#B91C35]"/>{lang === 'bn' ? 'দর্শনীয় স্থানের চিহ্ন নির্বাচন করে খুলুন' : 'Select a tourist spot marker to open its page.'}</span>
+            <label className="flex flex-wrap items-center gap-2 text-sm">
+              <span>{lang === 'bn' ? 'স্থান খুঁজুন' : 'Find a place'}</span>
+              <select value="" onChange={e => { if (e.target.value) onNavigate('destination', e.target.value); }} className="max-w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
+                <option value="">{lang === 'bn' ? 'স্থান নির্বাচন করুন' : 'Select a tourist spot'}</option>
+                {[...filteredDestinations].sort((a,b) => (lang === 'bn' ? a.nameBn || a.name : a.name).localeCompare(lang === 'bn' ? b.nameBn || b.name : b.name)).map(d => <option key={d.id} value={d.id}>{lang === 'bn' ? d.nameBn || d.name : d.name}</option>)}
+              </select>
+            </label>
+          </div>
         </div>)}
 
       {tab === 'emergency' && <div className="space-y-4">
@@ -113,11 +119,10 @@ export const MapsPage = ({ lang, divisions, districts, destinations, user, onNav
               {[...districts].sort((a,b) => a.name.localeCompare(b.name)).map(d => <option key={d.id} value={d.id}>{lang === 'bn' ? d.nameBn : d.name}</option>)}
             </select>
           </label>
-          <LeafletMap center={emergencyDistrict ? [emergencyDistrict.lat, emergencyDistrict.lng] : [23.685, 90.3563]} zoom={emergencyDistrict ? 9 : 7} heightClass="h-[460px]" markers={districts.map(d => ({
-            id: d.id, lat: d.lat, lng: d.lng, title: lang === 'bn' ? d.nameBn : d.name,
-            subtitle: lang === 'bn' ? 'জরুরি সেবা: ৯৯৯' : 'Emergency contacts · 999',
-            onClick: () => setEmergencyDistrictId(d.id), emergency: true,
-          }))}/>
+          <div className="h-[clamp(26rem,70vh,46rem)] w-full overflow-hidden rounded-xl border border-slate-200">
+            <BdDistrictMap districts={districts} emergencyDistricts={districts} selectedId={emergencyDistrictId} lang={lang}
+              onSelect={setEmergencyDistrictId}/>
+          </div>
           <p className="text-xs text-slate-500">{lang === 'bn' ? 'চিহ্নগুলো জেলার কেন্দ্র দেখায়; হাসপাতাল বা থানার সঠিক অবস্থান নয়।' : 'Markers represent district centres, not actual hospitals, police stations or dispatch locations. Select a marker to see its contacts.'}</p>
           <EmergencyContacts district={emergencyDistrict} lang={lang}/>
         </div>}
@@ -141,16 +146,14 @@ export const MapsPage = ({ lang, divisions, districts, destinations, user, onNav
             </button>
           </div>
 
-          <LeafletMap center={[23.685, 90.3563]} zoom={7} heightClass="h-[420px]" markers={districts.map((d) => ({
-                id: d.id,
-                lat: d.lat,
-                lng: d.lng,
-                title: d.name,
-                subtitle: visitedDistrictIds.includes(d.id) ? 'Visited · District quest' : 'Open district quest',
-                visited: visitedDistrictIds.includes(d.id),
-                onClick: () => onNavigate('district', d.id),
-            }))}/>
-
+          <div className="h-[clamp(26rem,70vh,46rem)] w-full overflow-hidden rounded-xl border border-slate-200">
+            <BdDistrictMap districts={districts} visitedIds={visitedDistrictIds} lang={lang}
+              onSelect={id => onNavigate('district', id)} focusSelected={false}/>
+          </div>
+          <div className="flex gap-4 text-xs text-slate-600">
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-[#16845E]"/>{lang === 'bn' ? 'ভ্রমণ সম্পন্ন' : 'Visited'}</span>
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-[#A9CDBA]"/>{lang === 'bn' ? 'এখনও ভ্রমণ হয়নি' : 'Not visited yet'}</span>
+          </div>
           <p className="text-xs text-slate-500">Select a district to open its travel quest.</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
             {districts.map((d) => {

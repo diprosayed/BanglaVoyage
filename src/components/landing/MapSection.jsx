@@ -65,10 +65,14 @@ const RIVERS = [
     },
 ];
 
-export const MapSection = ({ lang, t, districts, onNavigate }) => {
+export const MapSection = ({ lang, t, districts, destinations = [], onNavigate }) => {
     const [selectedId, setSelectedId] = useState(null);
     const [query, setQuery] = useState('');
     const isBn = lang === 'bn';
+    const selectedDestinations = useMemo(
+        () => selectedId ? destinations.filter(place => place.districtId === selectedId) : [],
+        [selectedId, destinations],
+    );
 
     const ordered = useMemo(
         () => [...(districts ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
@@ -180,6 +184,8 @@ export const MapSection = ({ lang, t, districts, onNavigate }) => {
                                 <div className="relative mx-auto h-[clamp(34rem,82vh,58rem)] w-full max-w-[33rem] overflow-hidden">
                                     <BdDistrictMap
                                         districts={ordered}
+                                        destinations={selectedDestinations}
+                                        onDestination={id => onNavigate('destination', id)}
                                         lang={lang}
                                         t={t}
                                         selectedId={selectedId}

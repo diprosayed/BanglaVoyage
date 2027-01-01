@@ -154,6 +154,9 @@ export const DestinationDetailPage = ({ destinationId, lang, user, onToggleSave,
             <div className="overflow-hidden rounded-xl border border-slate-200">
               <BdBangladeshMap
                 districtId={data.district?.id}
+                district={data.district}
+                onSelectPlace={id => onNavigate('destination', id)}
+                onSelectDistrict={id => onNavigate('district', id)}
                 destinations={[{ ...data, nameBn: data.nameBn, lat: data.lat, lng: data.lng }]}
                 lang={lang}
                 className="mx-auto w-full max-w-[22rem]"
